@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
-import { certifications as manualCerts } from '../data/portfolio';
+import { certifications as manualCerts, hiddenCertifications } from '../data/portfolio';
 import linkedinCerts from '../data/linkedin-certifications.json';
-import { mergeCredentials, parseCredlyBadges } from '../lib/credentials';
+import { mergeCredentials, parseCredlyBadges, hideCredentials } from '../lib/credentials';
 
 const CACHE_KEY = 'hvd-credly-badges-v2';
 const CACHE_TTL = 60 * 60 * 1000; // 1 hour, matching the edge cache on /api/credly
@@ -48,7 +48,7 @@ export function useCertifications(username) {
   }, [username]);
 
   const certifications = useMemo(
-    () => mergeCredentials(credly, manualCerts, linkedinCerts),
+    () => hideCredentials(mergeCredentials(credly, manualCerts, linkedinCerts), hiddenCertifications),
     [credly],
   );
 

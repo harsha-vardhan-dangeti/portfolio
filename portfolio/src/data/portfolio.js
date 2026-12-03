@@ -210,41 +210,22 @@ export const skills = [
 // LinkedIn courses: `npm run import:linkedin -- <LinkedIn export .zip or Certifications.csv>`.
 export const certifications = [
   {
-    issuer: "Google for Developers · Hack2skill",
-    name: "PromptWars: Hyderabad — Participant",
-    date: "2026-06-02",
-    url: "https://certificate.hack2skill.com/claim/6035e10e31e66b03010073e1ecd8da79b9d76fda322bfce5c5da49f802c349a5",
-    image: null,
-    badge: "🏆",
-  },
-  {
     issuer: "IBM",
     name: "Docker Essentials: A Developer Introduction",
     date: "2023-09-22",
     url: "https://www.credly.com/badges/bcc7cad1-0b64-4504-b3c4-1e53f0e50df9",
     image: "https://images.credly.com/images/b0c5445a-72a2-46ce-a599-96147e210efb/blob",
   },
-  {
-    issuer: "Cisco",
-    name: "Cybersecurity Essentials",
-    date: "2021-05-13",
-    url: "https://www.credly.com/badges/3619372b-50d2-40ef-9859-7c7baffabce2",
-    image: "https://images.credly.com/images/054913b2-e271-49a2-a1a4-9bf1c1f9a404/CyberEssentials.png",
-  },
-  {
-    issuer: "Cisco",
-    name: "Introduction to Cybersecurity",
-    date: "2021-04-18",
-    url: "https://www.credly.com/badges/bbd7b01f-b893-4886-af1e-52966d5106a7",
-    image: "https://images.credly.com/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png",
-  },
-  {
-    issuer: "Cisco",
-    name: "Introduction to Packet Tracer",
-    date: "2021-04-15",
-    url: "https://www.credly.com/badges/c100bb20-ac73-4c86-8f27-3a907afe341e",
-    image: "https://images.credly.com/images/09b6d58c-763a-4b40-aea1-787d8f46bbcd/Intro2PT.png",
-  },
+];
+
+// Never shown, even if Credly or LinkedIn still return them: introductory
+// 2021 courses and participation certificates that dilute the page.
+// Match is on the credential name (case and punctuation ignored).
+export const hiddenCertifications = [
+  "Introduction to Packet Tracer",
+  "Introduction to Cybersecurity",
+  "Cybersecurity Essentials",
+  "PromptWars: Hyderabad — Participant",
 ];
 
 export const githubStats = {

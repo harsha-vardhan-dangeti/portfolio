@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import {
   parseCredlyBadges, fetchCredlyBadges, parseCsv, toIsoDate,
-  parseLinkedInCertsCsv, mergeCredentials, formatCertDate,
+  parseLinkedInCertsCsv, mergeCredentials, formatCertDate, hideCredentials,
 } from '../lib/credentials';
 import handler from '../../api/credly.js';
 
@@ -100,6 +100,24 @@ describe('mergeCredentials', () => {
     const out = mergeCredentials(credly, manual, linkedin);
     expect(out.map(c => c.name)).toEqual(['LangGraph', 'PromptWars', 'Docker Essentials']);
     expect(out.find(c => c.name === 'Docker Essentials').source).toBe('credly');
+  });
+});
+
+describe('hideCredentials', () => {
+  const list = [
+    { name: 'Docker Essentials', issuer: 'IBM', url: 'https://www.credly.com/badges/a' },
+    { name: 'Introduction to Packet Tracer', issuer: 'Cisco', url: 'https://www.credly.com/badges/b' },
+    { name: 'Cybersecurity Essentials', issuer: 'Cisco', url: 'https://www.credly.com/badges/c' },
+  ];
+
+  it('drops entries whose name matches, ignoring case and punctuation', () => {
+    const out = hideCredentials(list, ['introduction to packet-tracer', 'CYBERSECURITY ESSENTIALS']);
+    expect(out.map(c => c.name)).toEqual(['Docker Essentials']);
+  });
+
+  it('keeps everything when nothing is hidden', () => {
+    expect(hideCredentials(list, [])).toEqual(list);
+    expect(hideCredentials(list)).toEqual(list);
   });
 });
 

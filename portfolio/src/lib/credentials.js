@@ -128,6 +128,12 @@ export function mergeCredentials(...lists) {
   return out.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 }
 
+/** Drop credentials whose name is in `hidden` (case and punctuation ignored). */
+export function hideCredentials(list, hidden = []) {
+  const names = new Set(hidden.map(squash));
+  return names.size ? list.filter(c => !names.has(squash(c.name))) : list;
+}
+
 /** "2023-09-22" | "2023-09" → "Sep 2023"; "2023" → "2023"; anything else unchanged. */
 export function formatCertDate(date) {
   const m = String(date ?? '').match(/^(\d{4})(?:-(\d{2}))?/);

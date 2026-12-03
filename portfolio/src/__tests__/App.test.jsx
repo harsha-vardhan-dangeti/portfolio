@@ -59,6 +59,12 @@ describe('Page routes', () => {
     expect(screen.getByRole('heading', { name: 'Talks & Achievements' })).toBeInTheDocument();
   });
 
+  it('AchievementsPage leads with talks, then certifications', () => {
+    renderPage(<AchievementsPage />);
+    const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent);
+    expect(headings.indexOf('Talks & Achievements')).toBeLessThan(headings.indexOf('Certifications'));
+  });
+
   it('ContactPage renders heading', () => {
     renderPage(<ContactPage />);
     expect(screen.getByRole('heading', { name: "Let's build something." })).toBeInTheDocument();

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import Certifications from '../components/Certifications';
-import { certifications } from '../data/portfolio';
+import { certifications, hiddenCertifications } from '../data/portfolio';
 import linkedinCerts from '../data/linkedin-certifications.json';
 import { mergeCredentials, formatCertDate } from '../lib/credentials';
 
@@ -56,5 +56,24 @@ describe('Certifications (live Credly)', () => {
       certifications.forEach(c => expect(screen.getByText(c.name)).toBeInTheDocument());
     });
     expect(document.querySelector('.cert-name').textContent).toBe('Brand New Badge');
+  });
+
+  it('never shows a hidden badge, even when Credly still returns it', async () => {
+    localStorage.clear();
+    const hidden = hiddenCertifications.map((name, i) => ({
+      issuer: 'Cisco', name, date: '2021-04-15', url: `https://www.credly.com/badges/old-${i}`, image: null, source: 'credly',
+    }));
+    const keep = { issuer: 'IBM', name: 'Kept Badge', date: '2026-10-01', url: 'https://www.credly.com/badges/keep', image: null, source: 'credly' };
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true, json: async () => ({ badges: [...hidden, keep] }) });
+    render(<Certifications />);
+    expect(await screen.findByText('Kept Badge')).toBeInTheDocument();
+    hiddenCertifications.forEach(name => expect(screen.queryByText(name)).not.toBeInTheDocument());
+  });
+});
+
+describe('Hidden certifications', () => {
+  it('hides the 2021 Cisco badges and the PromptWars participation entry', () => {
+    ['Introduction to Packet Tracer', 'Introduction to Cybersecurity', 'Cybersecurity Essentials', 'PromptWars: Hyderabad — Participant']
+      .forEach(name => expect(hiddenCertifications).toContain(name));
   });
 });
