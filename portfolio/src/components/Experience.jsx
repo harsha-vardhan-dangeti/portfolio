@@ -1,5 +1,7 @@
 import { experience, education } from '../data/portfolio';
 
+const pad = n => String(n).padStart(2, '0');
+
 export default function Experience() {
   return (
     <section id="experience" aria-label="Work experience and education">
@@ -7,47 +9,52 @@ export default function Experience() {
 
         {/* ── Work History ── */}
         <div className="section-eyebrow r">/ experience</div>
-        <h2 className="r d1" style={{ marginBottom: '2.5rem' }}>Work History</h2>
+        <div className="sec-head r d1">
+          <h2>Work History</h2>
+          <span className="sec-rule" aria-hidden="true" />
+        </div>
 
-        <div className="timeline">
+        <ol className="timeline">
           {experience.map((job, i) => (
-            <article key={i} className={`tl-item r d${i + 1}`}>
-              <div className={`tl-dot${job.current ? '' : ' inactive'}`} />
-              <div className="tl-role">{job.role}</div>
-              <div className="tl-meta">
-                <span className="tl-company">{job.company}</span>
+            <li key={i} className={`tl-item r d${Math.min(i + 1, 4)}`}>
+              <span className={`tl-num${job.current ? ' tl-num--current' : ''}`}>{pad(i + 1)}</span>
+              <div className="tl-head">
+                <h3 className="tl-role">{job.role}</h3>
                 <span className="tl-dates">{job.dates}</span>
               </div>
+              <div className="tl-company">{job.company}</div>
               <ul className="tl-bullets">
                 {job.bullets.map((b, j) => <li key={j}>{b}</li>)}
               </ul>
-              <div className="tags">
+              <div className="tags tags--outline">
                 {job.tags.map(t => <span key={t} className="tag">{t}</span>)}
               </div>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
 
         {/* ── Education ── */}
-        <div className="edu-divider r" />
-        <div className="section-eyebrow r" style={{ marginTop: '3.5rem' }}>/ education</div>
-        <h2 className="r d1" style={{ marginBottom: '2.5rem' }}>Education</h2>
+        <div className="section-eyebrow r" style={{ marginTop: '4.5rem' }}>/ education</div>
+        <div className="sec-head r d1">
+          <h2>Education</h2>
+          <span className="sec-rule" aria-hidden="true" />
+        </div>
 
-        <div className="timeline">
+        <div className="edu-list">
           {education.map((edu, i) => (
-            <article key={i} className={`tl-item r d${i + 1}`}>
-              <div className="tl-dot inactive" />
-              <div className="tl-role">{edu.degree}</div>
-              <div className="tl-meta">
-                <span className="tl-company">{edu.institution}</span>
-                {edu.location && <span className="tl-dates">{edu.location}</span>}
+            <article key={i} className={`edu-row r d${i + 1}`}>
+              <div className="tl-head">
+                <h3 className="tl-role">{edu.degree}</h3>
                 <span className="tl-dates">{edu.dates}</span>
               </div>
+              <div className="tl-company">
+                {[edu.institution, edu.location].filter(Boolean).join(' · ')}
+              </div>
               {(edu.field || edu.grade) && (
-                <ul className="tl-bullets" style={{ marginBottom: edu.highlights.length ? '.875rem' : 0 }}>
-                  {edu.field && <li>{edu.field}</li>}
-                  {edu.grade && <li>{edu.grade}</li>}
-                </ul>
+                <div className="edu-facts">
+                  {edu.field && <span>{edu.field}</span>}
+                  {edu.grade && <span className="edu-grade">{edu.grade}</span>}
+                </div>
               )}
               {edu.highlights.length > 0 && (
                 <ul className="tl-bullets">

@@ -1,12 +1,19 @@
+import { Link } from 'react-router-dom';
 import { about } from '../data/portfolio';
 import Avatar from './Avatar';
+import { IconSparkle, StepIcon } from './Icons';
+
+const pad = n => String(n).padStart(2, '0');
 
 export default function About() {
   return (
     <section id="about" aria-label="About">
       <div className="container">
         <div className="section-eyebrow r">/ about</div>
-        <h2 className="r d1" style={{ marginBottom: '2.5rem' }}>{about.heading}</h2>
+        <div className="sec-head r d1">
+          <h2>{about.heading}</h2>
+          <span className="sec-rule" aria-hidden="true" />
+        </div>
 
         <div className="about-grid">
           <div className="about-text">
@@ -28,6 +35,33 @@ export default function About() {
               </div>
             ))}
           </aside>
+        </div>
+
+        <div className="about-lower">
+          <div className="process r d1">
+            <h3 className="process-title" id="how-i-build">How I build</h3>
+            <ol className="process-list" aria-labelledby="how-i-build">
+              {about.process.map((s, i) => (
+                <li key={s.name} className="process-step">
+                  <span className="ps-num">{pad(i + 1)}</span>
+                  <span className="ps-icon"><StepIcon name={s.icon} /></span>
+                  <div className="ps-body">
+                    <div className="ps-name">{s.name}</div>
+                    <p className="ps-detail">{s.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <figure className="quote-panel r d2">
+            <span className="qp-mark" aria-hidden="true">“</span>
+            <blockquote><p>{about.quote.text}</p></blockquote>
+            <figcaption className="qp-sign">{about.quote.signature}</figcaption>
+            <Link to="/contact" className="qp-cta">
+              {about.quote.cta} <IconSparkle size={12} />
+            </Link>
+          </figure>
         </div>
       </div>
     </section>

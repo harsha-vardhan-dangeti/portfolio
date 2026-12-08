@@ -50,7 +50,19 @@ export const about = {
   paragraphs: [
     "I've spent 4 years building production backend systems at Qualcomm: Ruby on Rails services, Sidekiq and RabbitMQ pipelines, and storage automation across regional data centers. I designed a storage lifecycle that reclaimed 200 TB, added end-to-end message tracking that ended silent message loss during broker incidents, and led Rails upgrades plus a San Diego to Las Vegas data-center migration with zero data loss. I'm on call for the services I build.",
     "My AI work applies the same discipline. Job Radar, my daily job-triage pipeline in LangGraph, combines deterministic pre-filtering with LLM fit scoring and a human-review gate before any action is taken. At Qualcomm I've presented on AI/ML, vector databases, AWS SageMaker and agentic AI development, and I was a finalist in the QBUZZ Hackathon 2025.",
-    "I care about the gap between \"it works in the notebook\" and \"it works in production.\" Backend engineering is how you close it: clear contracts, tests, monitoring and failure handling.",
+  ],
+  // Shown as the red quote panel.
+  quote: {
+    text: "I care about the gap between \"it works in the notebook\" and \"it works in production.\" Backend engineering is how you close it: clear contracts, tests, monitoring and failure handling.",
+    signature: "Harsha",
+    cta: "Let's build something that holds up",
+  },
+  // "How I build": each step is backed by a resume fact.
+  process: [
+    { name: "Contract", icon: "braces",   detail: "Agree the interface first: Swagger-documented REST APIs for SlimFast's bulk repack requests and status tracking." },
+    { name: "Test",     icon: "check",    detail: "Cover it before changing it: unit test coverage rose 15% across the Rails 6.1 upgrades of three production services." },
+    { name: "Observe",  icon: "activity", detail: "Track every message (received, processing, completed, failed) with monitoring alerts across 6 message types." },
+    { name: "Recover",  icon: "shield",   detail: "Plan for failure: blue-green deployments for the San Diego to Las Vegas move with zero data loss, and on call for what I build." },
   ],
   facts: [
     { label: "Location",          value: "Gachibowli, Hyderabad, IN" },
