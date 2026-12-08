@@ -11,8 +11,6 @@ export const personal = {
   resumePdf: "/Harsha_Vardhan_Dangeti_Resume.pdf",
   // Set to image path (e.g. "/profile.jpg") to show your photo; null shows initials placeholder
   avatar: "/profile.webp",
-  // Tags shown in the home page profile card
-  profileStack: ["Ruby on Rails", "Python", "Sidekiq", "RabbitMQ", "Redis", "REST APIs", "LangGraph", "RAG"],
   linkedin: {
     url: "https://www.linkedin.com/in/harshavardhandangeti/",
     handle: "linkedin.com/in/harshavardhandangeti",
@@ -25,6 +23,16 @@ export const personal = {
 };
 
 export const hero = {
+  hello: "Hello, I'm",
+  // Decorative word set huge behind the portrait (hidden from screen readers).
+  bigWord: "ENGINEER",
+  portrait: {
+    src: "/hero-portrait.webp",
+    srcSmall: "/hero-portrait-640.webp",
+    width: 1172,
+    height: 1300,
+    alt: "Illustrated portrait of Harsha Vardhan Dangeti",
+  },
   badge: "Open to backend and AI engineering roles, remote or hybrid",
   tagline: {
     bold: "4 years building production backend systems at Qualcomm.",

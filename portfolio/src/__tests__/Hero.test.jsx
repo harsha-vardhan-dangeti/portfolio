@@ -40,7 +40,31 @@ describe('Hero', () => {
     expect(btn).toHaveAttribute('href', personal.resumePdf);
   });
 
-  it('renders the profile card', () => {
-    expect(document.querySelector('.profile-card')).toBeInTheDocument();
+  it('shows the job title under the name', () => {
+    expect(screen.getByText(personal.title)).toBeInTheDocument();
+  });
+
+  it('renders the illustrated portrait with alt text and a phone-sized source', () => {
+    const img = screen.getByRole('img', { name: hero.portrait.alt });
+    expect(img).toHaveAttribute('src', hero.portrait.src);
+    expect(img.getAttribute('srcset')).toContain(hero.portrait.srcSmall);
+    expect(img).toHaveAttribute('width');
+    expect(img).toHaveAttribute('height');
+  });
+
+  it('keeps the giant background word away from screen readers', () => {
+    const word = screen.getByText(hero.bigWord);
+    expect(word.closest('[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  it('links to GitHub, LinkedIn and email, and shows the location', () => {
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', personal.github.url);
+    expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', personal.linkedin.url);
+    expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute('href', `mailto:${personal.email}`);
+    expect(screen.getByText(personal.locationShort)).toBeInTheDocument();
+  });
+
+  it('no longer renders the old profile card', () => {
+    expect(document.querySelector('.profile-card')).toBeNull();
   });
 });
