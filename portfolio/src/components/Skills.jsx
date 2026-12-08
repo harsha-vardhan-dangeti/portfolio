@@ -104,14 +104,19 @@ export default function Skills() {
   return (
     <section id="skills" aria-label="Technical skills">
       <div className="container">
-        <h2 className="sk-heading r d1">Skills and where I&apos;ve used them</h2>
+        <div className="section-eyebrow r">/ skills</div>
+        <div className="sec-head r d1">
+          <h2 className="sk-heading">Skills and where I&apos;ve used them</h2>
+          <span className="sec-rule" aria-hidden="true" />
+        </div>
         <p className="sk-intro r d2">
           Pick any skill to see the role or project behind it, with links you can check.
         </p>
 
         <div className="sk-strengths r d2">
-          {strengths.map(s => (
+          {strengths.map((s, i) => (
             <div key={s.title} className="sk-strength">
+              <span className="sk-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h3>{s.title}</h3>
               <p>{s.text}</p>
             </div>

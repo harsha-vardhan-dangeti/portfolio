@@ -13,7 +13,10 @@ export default function Certifications() {
     <section id="certifications" aria-label="Certifications">
       <div className="container">
         <div className="section-eyebrow r">/ certifications</div>
-        <h2 className="r d1" style={{ marginBottom: '2.5rem' }}>Certifications</h2>
+        <div className="sec-head r d1">
+          <h2>Certifications</h2>
+          <span className="sec-rule" aria-hidden="true" />
+        </div>
 
         <div className="certs-grid">
           {certifications.map((c, i) => (

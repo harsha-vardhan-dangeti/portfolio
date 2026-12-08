@@ -40,4 +40,12 @@ describe('Contact', () => {
     expect(btn).toBeInTheDocument();
     expect(btn).toHaveTextContent(personal.email);
   });
+
+  it('puts the email and both profiles together in one call-to-action panel', () => {
+    const panel = document.querySelector('.contact-panel');
+    expect(panel).toBeInTheDocument();
+    expect(panel.querySelector(`a[href="mailto:${personal.email}"]`)).toBeInTheDocument();
+    expect(panel).toHaveTextContent(personal.linkedin.handle);
+    expect(panel).toHaveTextContent(personal.github.handle);
+  });
 });

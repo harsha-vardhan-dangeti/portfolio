@@ -32,4 +32,12 @@ describe('Talks', () => {
     const cards = document.querySelectorAll('.talk-card');
     expect(cards.length).toBe(talks.length);
   });
+
+  it('numbers each talk and gives it a heading', () => {
+    const cards = document.querySelectorAll('.talk-card');
+    talks.forEach((t, i) => {
+      expect(cards[i]).toHaveTextContent(String(i + 1).padStart(2, '0'));
+      expect(screen.getByRole('heading', { name: t.title })).toBeInTheDocument();
+    });
+  });
 });

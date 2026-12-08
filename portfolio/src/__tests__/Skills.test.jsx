@@ -21,6 +21,13 @@ describe('Skills', () => {
     });
   });
 
+  it('numbers the strengths in order', () => {
+    strengths.forEach((s, i) => {
+      const card = screen.getByRole('heading', { name: s.title }).parentElement;
+      expect(card).toHaveTextContent(String(i + 1).padStart(2, '0'));
+    });
+  });
+
   it('renders every skill category as a labelled group', () => {
     skills.forEach(g => {
       expect(screen.getByRole('group', { name: g.category })).toBeInTheDocument();

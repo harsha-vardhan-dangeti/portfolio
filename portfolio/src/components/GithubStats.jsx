@@ -119,7 +119,10 @@ export default function GithubStats() {
     <section id="github" aria-label="GitHub stats">
       <div className="container">
         <div className="section-eyebrow r">/ github</div>
-        <h2 className="r d1" style={{ marginBottom: '.5rem' }}>GitHub Activity</h2>
+        <div className="sec-head r d1" style={{ marginBottom: '1rem' }}>
+          <h2>GitHub Activity</h2>
+          <span className="sec-rule" aria-hidden="true" />
+        </div>
         <p className="r d2" style={{ marginBottom: '2.5rem', maxWidth: '48ch' }}>
           Open-source work, contributions, and coding activity on{' '}
           <a href={personal.github.url} target="_blank" rel="noopener">@{u}</a>.
