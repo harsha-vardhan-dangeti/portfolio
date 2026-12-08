@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/index.css';
+import { Analytics } from '@vercel/analytics/react';
 import App from './App';
 
 // The site used hash URLs (/#/projects) before switching to clean paths.
@@ -12,5 +13,7 @@ if (window.location.hash.startsWith('#/')) {
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
+    {/* Vercel Web Analytics: cookieless page views, including client-side route changes. */}
+    <Analytics />
   </StrictMode>
 );

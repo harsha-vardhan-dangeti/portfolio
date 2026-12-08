@@ -1902,3 +1902,34 @@ footer p { font-family: var(--mono); font-size: .725rem; color: var(--txt-3); ma
 /* FOOTER */
 footer { border-top: 2px solid var(--accent); }
 footer p { letter-spacing: .08em; }
+
+/* ─── 404 ────────────────────────────────────────────────────── */
+.nf {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 70svh;
+  display: flex;
+  align-items: center;
+}
+.nf-big {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: clamp(10rem, 38vw, 30rem);
+  line-height: 1;
+  background: linear-gradient(180deg, rgba(var(--accent-rgb), .55) 0%, rgba(var(--accent-rgb), .08) 75%);
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+  pointer-events: none;
+}
+.nf-body { position: relative; }
+.nf-title { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; font-size: clamp(2.8rem, 7vw, 5rem); line-height: .95; margin-bottom: 1rem; }
+.nf-text { max-width: 44ch; color: var(--txt-2); margin-bottom: 2rem; }
+.nf-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
