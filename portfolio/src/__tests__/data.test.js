@@ -95,6 +95,13 @@ describe('projects', () => {
     expect(projects.length).toBeGreaterThan(0);
   });
 
+  it('featured projects carry a one-line kind for the cards', () => {
+    projects.filter(p => p.featured).forEach(p => {
+      expect(p.kind).toBeTruthy();
+      expect(p.kind.length).toBeLessThan(40);
+    });
+  });
+
   it('each project has required fields', () => {
     projects.forEach(p => {
       expect(p.title).toBeTruthy();

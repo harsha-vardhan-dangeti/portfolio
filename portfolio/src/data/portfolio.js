@@ -117,7 +117,8 @@ export const experience = [
 
 export const projects = [
   {
-    title: "Tally — Expense Tracker",
+    title: "Tally",
+    kind: "Expense tracker PWA",
     description: "Mobile-first PWA that answers \"what's safe to spend today?\". Works offline through a versioned service worker, syncs phone and laptop via Supabase with Google sign-in, and logs spends from plain text (\"lunch 350, split with arjun\") or receipt photos using in-browser Tesseract OCR.",
     github: "https://github.com/harsha-vardhan-dangeti/tally-web",
     demo: "https://tally-web-kappa.vercel.app",
@@ -133,7 +134,8 @@ export const projects = [
     ],
   },
   {
-    title: "Turtle Runners — Club Platform",
+    title: "Turtle Runners",
+    kind: "Triathlon club platform",
     description: "Web app for a Hyderabad triathlon club: public landing page with a live countdown to the next session, member dashboard with RSVPs and training logs, and an admin console for events, members and testimonial moderation. Supabase Postgres with row-level security, Google OAuth, the Strava API and Google Maps.",
     github: "https://github.com/harsha-vardhan-dangeti/turtle-runners",
     demo: "https://turtlerunners.vercel.app",
@@ -150,6 +152,7 @@ export const projects = [
   },
   {
     title: "Job Hunt HQ",
+    kind: "Job-search tracker + API",
     description: "Private job-search tracker on Next.js App Router and Supabase, with a token-authenticated REST API that a scheduled AI agent writes new roles into. Sign-in is restricted to an allow-listed Google account.",
     github: "https://github.com/harsha-vardhan-dangeti/job-hunt-hq",
     demo: "https://job-hunt-hq-pi.vercel.app",

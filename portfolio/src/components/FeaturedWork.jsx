@@ -2,8 +2,27 @@ import { projects } from '../data/portfolio';
 import { IconGithub, IconExternal } from './Icons';
 
 const hostOf = url => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const pad = n => String(n).padStart(2, '0');
 
-// Live, shipped projects — the strongest evidence on the site, so they get
+function CaseHead({ n, p }) {
+  return (
+    <div className="feat-head">
+      <span className="feat-num" aria-hidden="true">{pad(n)}</span>
+      <div>
+        <h3 className="feat-title">{p.title}</h3>
+        <p className="feat-kind">{p.kind}</p>
+      </div>
+    </div>
+  );
+}
+
+const Tags = ({ tags }) => (
+  <div className="tags tags--outline">
+    {tags.map(t => <span key={t} className="tag">{t}</span>)}
+  </div>
+);
+
+// Live, shipped projects: the strongest evidence on the site, so they get
 // real screenshots and direct "open the app" links rather than icon buttons.
 export default function FeaturedWork({ heading = 'Live projects', intro }) {
   const featured = projects.filter(p => p.featured);
@@ -13,7 +32,11 @@ export default function FeaturedWork({ heading = 'Live projects', intro }) {
   return (
     <section id="work" className="feat" aria-label="Live projects">
       <div className="container">
-        <h2 className="r d1 feat-heading">{heading}</h2>
+        <div className="section-eyebrow r">/ projects</div>
+        <div className="sec-head r d1">
+          <h2>{heading}</h2>
+          <span className="sec-rule" aria-hidden="true" />
+        </div>
         <p className="r d2 feat-intro">
           {intro ?? 'Built and deployed end to end. Open them, click around, read the code.'}
         </p>
@@ -36,16 +59,14 @@ export default function FeaturedWork({ heading = 'Live projects', intro }) {
               </a>
 
               <div className="feat-body">
-                <h3 className="feat-title">{p.title}</h3>
+                <CaseHead n={featured.indexOf(p) + 1} p={p} />
                 <p className="feat-desc">{p.description}</p>
                 {p.highlights?.length > 0 && (
                   <ul className="feat-points">
                     {p.highlights.map(h => <li key={h}>{h}</li>)}
                   </ul>
                 )}
-                <div className="tags">
-                  {p.tags.map(t => <span key={t} className="tag">{t}</span>)}
-                </div>
+                <Tags tags={p.tags} />
                 <div className="feat-actions">
                   <a href={p.demo} className="btn btn-primary" target="_blank" rel="noopener">
                     <IconExternal /> Open live site
@@ -63,11 +84,9 @@ export default function FeaturedWork({ heading = 'Live projects', intro }) {
           {compact.map(p => (
             <article key={p.title} className="feat-compact r">
               <div>
-                <h3 className="feat-title">{p.title}</h3>
+                <CaseHead n={featured.indexOf(p) + 1} p={p} />
                 <p className="feat-desc">{p.description}</p>
-                <div className="tags">
-                  {p.tags.map(t => <span key={t} className="tag">{t}</span>)}
-                </div>
+                <Tags tags={p.tags} />
               </div>
               <div className="feat-actions">
                 {p.github && p.github !== '#' && (

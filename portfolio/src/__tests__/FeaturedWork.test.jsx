@@ -18,6 +18,14 @@ describe('FeaturedWork', () => {
     });
   });
 
+  it('numbers the case studies and labels what each one is', () => {
+    featured.forEach((p, i) => {
+      const article = screen.getByRole('heading', { name: p.title }).closest('article');
+      expect(article).toHaveTextContent(String(i + 1).padStart(2, '0'));
+      expect(article).toHaveTextContent(p.kind);
+    });
+  });
+
   it('shows a screenshot with alt text for projects that have one', () => {
     featured.filter(p => p.image).forEach(p => {
       const img = screen.getByAltText(p.imageAlt);
@@ -56,7 +64,7 @@ describe('HomePage', () => {
   it('pitches in one scroll: hero, live work, current role, contact', () => {
     render(<MemoryRouter><HomePage /></MemoryRouter>);
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Live projects' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Selected projects' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Current role' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Contact' })).toBeInTheDocument();
   });

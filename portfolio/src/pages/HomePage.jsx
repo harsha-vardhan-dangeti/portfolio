@@ -1,5 +1,5 @@
 import Hero from '../components/Hero';
-import FeaturedWork from '../components/FeaturedWork';
+import SelectedProjects from '../components/SelectedProjects';
 import NowSnapshot from '../components/NowSnapshot';
 import Contact from '../components/Contact';
 
@@ -9,7 +9,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <FeaturedWork />
+      <SelectedProjects />
       <NowSnapshot />
       <Contact />
     </>
