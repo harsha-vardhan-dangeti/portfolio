@@ -1,4 +1,5 @@
 import { pages, notFoundPage, canonicalFor } from '../data/seo.js';
+import { structuredDataTag } from './structuredData.js';
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -31,5 +32,6 @@ export function renderHead(html, path) {
     out = setTag(out, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${canonical}" />`);
     out = setTag(out, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonical}" />`);
   }
+  out = setTag(out, /\s*<\/head>/, `\n    ${structuredDataTag()}\n  </head>`);
   return out;
 }

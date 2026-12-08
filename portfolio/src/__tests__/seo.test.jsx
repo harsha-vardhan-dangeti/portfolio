@@ -7,6 +7,7 @@ import { SITE_URL, pages, notFoundPage, metaFor } from '../data/seo';
 import { renderHead } from '../lib/pageHead';
 import { usePageMeta } from '../hooks/usePageMeta';
 import App from '../App';
+import { personal, experience, education } from '../data/portfolio';
 
 const indexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
 const sitemap = readFileSync(resolve(process.cwd(), 'public/sitemap.xml'), 'utf8');
@@ -55,6 +56,24 @@ describe('renderHead (build-time HTML per route)', () => {
     expect(html).toContain(`<meta property="og:title" content="${p.title}" />`);
     expect(html).toContain(`<meta property="og:description" content="${p.description}" />`);
     expect(html).not.toContain(`href="${SITE_URL}/" />`);
+  });
+
+  it('describes the site owner as structured data (schema.org Person) on every page', () => {
+    ['/', '/projects'].forEach(path => {
+      const html = renderHead(indexHtml, path);
+      const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+      expect(m, path).not.toBeNull();
+      const data = JSON.parse(m[1]);
+      const person = data['@graph'].find(n => n['@type'] === 'Person');
+      expect(person.name).toBe(personal.name);
+      expect(person.jobTitle).toBe(personal.title);
+      expect(person.url).toBe(`${SITE_URL}/`);
+      expect(person.sameAs).toEqual(expect.arrayContaining([personal.github.url, personal.linkedin.url]));
+      expect(person.worksFor.name).toBe(experience.find(j => j.current).company);
+      expect(person.alumniOf.map(o => o.name)).toEqual(education.map(e => e.institution));
+      expect(data['@graph'].find(n => n['@type'] === 'WebSite').url).toBe(`${SITE_URL}/`);
+      expect(html.match(/application\/ld\+json/g)).toHaveLength(1);
+    });
   });
 
   it('marks the 404 page noindex and gives it no canonical', () => {
