@@ -102,6 +102,20 @@ describe('projects', () => {
     });
   });
 
+  it('featured projects describe their architecture: lanes joined by labelled links, plus a flow', () => {
+    projects.filter(p => p.featured).forEach(p => {
+      const a = p.architecture;
+      expect(a.lanes.length).toBeGreaterThanOrEqual(2);
+      expect(a.links).toHaveLength(a.lanes.length - 1);
+      a.lanes.forEach(l => {
+        expect(l.name).toBeTruthy();
+        expect(l.nodes.length).toBeGreaterThan(0);
+        l.nodes.forEach(n => { expect(n.name).toBeTruthy(); expect(n.detail).toBeTruthy(); });
+      });
+      expect(a.flow.length).toBeGreaterThanOrEqual(3);
+    });
+  });
+
   it('each project has required fields', () => {
     projects.forEach(p => {
       expect(p.title).toBeTruthy();

@@ -125,6 +125,31 @@ export const projects = [
     tags: ["React", "TypeScript", "Vite", "Supabase", "PWA"],
     icon: "wallet",
     featured: true,
+    architecture: {
+      lanes: [
+        { name: "Vercel", nodes: [
+          { name: "Static release", detail: "A build step versions every file of each release" },
+          { name: "Two functions", detail: "Usage and crash reports, and account deletion, written with a server-only key" },
+        ] },
+        { name: "Your device", nodes: [
+          { name: "React app", detail: "TypeScript UI, plus the smart-add parser for typed spends" },
+          { name: "Service worker", detail: "Precaches the release so the app works offline" },
+          { name: "Tesseract OCR", detail: "Reads receipt photos in WebAssembly, on the device" },
+          { name: "IndexedDB", detail: "The working copy, with an outbox of unsent edits" },
+        ] },
+        { name: "Supabase", nodes: [
+          { name: "Auth", detail: "Optional Google sign-in" },
+          { name: "Postgres", detail: "One synced row per record, row-level security per user" },
+        ] },
+      ],
+      links: ["Ships the release once", "Outbox syncs when online"],
+      flow: [
+        "The first visit installs the release; after that the service worker serves it, with or without a connection.",
+        "Every spend is written to IndexedDB first, so the app never waits on the network.",
+        "Signed in, each change also lands in an outbox and uploads through sync_push(); the newest edit wins.",
+        "Other devices pull only the rows changed since their last sync, and deletions travel as rows too.",
+      ],
+    },
     image: "/projects/tally.webp",
     imageAlt: "Tally landing page showing a safe-to-spend-today card and a Smart add demo parsing 'lunch 350 at chutneys, split with arjun'",
     highlights: [
@@ -142,6 +167,34 @@ export const projects = [
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
     icon: "users",
     featured: true,
+    architecture: {
+      lanes: [
+        { name: "Browser", nodes: [
+          { name: "Public landing", detail: "Next session countdown, schedule, events, RSVPs" },
+          { name: "Member dashboard", detail: "Training log, weekly volume, Strava card" },
+          { name: "Admin console", detail: "Events, members, schedule, testimonial moderation" },
+        ] },
+        { name: "Vercel · Next.js 15", nodes: [
+          { name: "Middleware", detail: "Refreshes the auth cookie on every request" },
+          { name: "Pages + server actions", detail: "Server-rendered; forms call server actions" },
+          { name: "lib/data.ts", detail: "The only data access layer; pages never import Supabase" },
+          { name: "Route handlers", detail: "Strava OAuth, auth callback, calendar feeds" },
+        ] },
+        { name: "Services", nodes: [
+          { name: "Supabase Postgres", detail: "Row-level security; admin role enforced in the database" },
+          { name: "Supabase Auth", detail: "Google OAuth" },
+          { name: "Strava API", detail: "Per-member OAuth and activity import" },
+          { name: "Google Maps", detail: "Places picker for event locations" },
+        ] },
+      ],
+      links: ["Server components + actions", "Anon key, RLS enforced"],
+      flow: [
+        "Members sign in with Google through Supabase Auth; middleware keeps the session cookie fresh.",
+        "Every read and write goes through lib/data.ts with the anon key, so Postgres row-level security decides what a member or admin can see.",
+        "Connecting Strava checks a state nonce before exchanging the code; tokens are stored with a server-only service-role client.",
+        "A sync upserts new activities as ordinary sessions, and a unique Strava activity id makes re-syncing safe.",
+      ],
+    },
     image: "/projects/turtle-runners.webp",
     imageAlt: "Turtle Runners landing page with the headline 'Swim the lake. Ride the dawn. Run it home.'",
     highlights: [
@@ -159,6 +212,31 @@ export const projects = [
     tags: ["Next.js", "React", "Supabase", "REST API"],
     icon: "briefcase",
     featured: true,
+    architecture: {
+      lanes: [
+        { name: "Who writes", nodes: [
+          { name: "Me, in the browser", detail: "Google sign-in, one allow-listed account" },
+          { name: "Scheduled AI agent", detail: "A Claude Code routine that reads job alerts and adds roles each morning" },
+        ] },
+        { name: "Vercel · Next.js", nodes: [
+          { name: "Proxy gate", detail: "Sends anyone not signed in or not allow-listed to the login page" },
+          { name: "REST API", detail: "Jobs, brief, resume, ATS score and agent progress routes" },
+          { name: "ATS scorer", detail: "Scores a tailored resume against the job description" },
+        ] },
+        { name: "Supabase", nodes: [
+          { name: "Postgres", detail: "Jobs, the daily brief, the master resume and an events log" },
+          { name: "Trigger", detail: "Logs every stage, interview and message change to events" },
+          { name: "Auth", detail: "Google sign-in; the app reads only the verified email" },
+        ] },
+      ],
+      links: ["Session cookie or bearer token", "Server-only secret key"],
+      flow: [
+        "Each morning the agent reads job-alert emails and searches, then writes roles with POST /api/jobs and PATCH merges.",
+        "Every route, reads included, needs a bearer token or a signed-in session; without one it returns 401.",
+        "A Postgres trigger logs each change of stage, interview or message, so the funnel numbers come from data.",
+        "Run agent now fires the routine's API trigger, and the agent reports each step back to /api/agent/progress.",
+      ],
+    },
     demoLocked: true,
   },
   // Only add a project here once it has public code or a live demo. Projects

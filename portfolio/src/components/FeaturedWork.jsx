@@ -1,5 +1,6 @@
 import { projects } from '../data/portfolio';
 import { IconGithub, IconExternal } from './Icons';
+import Architecture from './Architecture';
 
 const hostOf = url => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const pad = n => String(n).padStart(2, '0');
@@ -43,63 +44,69 @@ export default function FeaturedWork({ heading = 'Live projects', intro }) {
 
         <div className="feat-list">
           {withImage.map((p, i) => (
-            <article key={p.title} className={`feat-case r${i % 2 ? ' flip' : ''}`}>
-              <a
-                href={p.demo}
-                className="feat-shot"
-                target="_blank"
-                rel="noopener"
-                aria-label={`Open ${p.title} live site`}
-              >
-                <div className="feat-bar" aria-hidden="true">
-                  <span /><span /><span />
-                  <em>{hostOf(p.demo)}</em>
-                </div>
-                <img src={p.image} alt={p.imageAlt} loading="lazy" width="1040" height="650" />
-              </a>
+            <article key={p.title} className="feat-item r">
+              <div className={`feat-case${i % 2 ? ' flip' : ''}`}>
+                <a
+                  href={p.demo}
+                  className="feat-shot"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`Open ${p.title} live site`}
+                >
+                  <div className="feat-bar" aria-hidden="true">
+                    <span /><span /><span />
+                    <em>{hostOf(p.demo)}</em>
+                  </div>
+                  <img src={p.image} alt={p.imageAlt} loading="lazy" width="1040" height="650" />
+                </a>
 
-              <div className="feat-body">
-                <CaseHead n={featured.indexOf(p) + 1} p={p} />
-                <p className="feat-desc">{p.description}</p>
-                {p.highlights?.length > 0 && (
-                  <ul className="feat-points">
-                    {p.highlights.map(h => <li key={h}>{h}</li>)}
-                  </ul>
-                )}
-                <Tags tags={p.tags} />
-                <div className="feat-actions">
-                  <a href={p.demo} className="btn btn-primary" target="_blank" rel="noopener">
-                    <IconExternal /> Open live site
-                  </a>
-                  {p.github && p.github !== '#' && (
-                    <a href={p.github} className="btn btn-ghost" target="_blank" rel="noopener">
-                      <IconGithub /> Read the code
-                    </a>
+                <div className="feat-body">
+                  <CaseHead n={featured.indexOf(p) + 1} p={p} />
+                  <p className="feat-desc">{p.description}</p>
+                  {p.highlights?.length > 0 && (
+                    <ul className="feat-points">
+                      {p.highlights.map(h => <li key={h}>{h}</li>)}
+                    </ul>
                   )}
+                  <Tags tags={p.tags} />
+                  <div className="feat-actions">
+                    <a href={p.demo} className="btn btn-primary" target="_blank" rel="noopener">
+                      <IconExternal /> Open live site
+                    </a>
+                    {p.github && p.github !== '#' && (
+                      <a href={p.github} className="btn btn-ghost" target="_blank" rel="noopener">
+                        <IconGithub /> Read the code
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
+              {p.architecture && <Architecture title={p.title} architecture={p.architecture} />}
             </article>
           ))}
 
           {compact.map(p => (
-            <article key={p.title} className="feat-compact r">
-              <div>
-                <CaseHead n={featured.indexOf(p) + 1} p={p} />
-                <p className="feat-desc">{p.description}</p>
-                <Tags tags={p.tags} />
+            <article key={p.title} className="feat-item r">
+              <div className="feat-compact">
+                <div>
+                  <CaseHead n={featured.indexOf(p) + 1} p={p} />
+                  <p className="feat-desc">{p.description}</p>
+                  <Tags tags={p.tags} />
+                </div>
+                <div className="feat-actions">
+                  {p.github && p.github !== '#' && (
+                    <a href={p.github} className="btn btn-primary" target="_blank" rel="noopener">
+                      <IconGithub /> Read the code
+                    </a>
+                  )}
+                  {p.demo && (
+                    <a href={p.demo} className="btn btn-ghost" target="_blank" rel="noopener">
+                      <IconExternal /> Live (sign-in required)
+                    </a>
+                  )}
+                </div>
               </div>
-              <div className="feat-actions">
-                {p.github && p.github !== '#' && (
-                  <a href={p.github} className="btn btn-primary" target="_blank" rel="noopener">
-                    <IconGithub /> Read the code
-                  </a>
-                )}
-                {p.demo && (
-                  <a href={p.demo} className="btn btn-ghost" target="_blank" rel="noopener">
-                    <IconExternal /> Live (sign-in required)
-                  </a>
-                )}
-              </div>
+              {p.architecture && <Architecture title={p.title} architecture={p.architecture} />}
             </article>
           ))}
         </div>

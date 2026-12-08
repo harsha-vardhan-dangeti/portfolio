@@ -33,6 +33,24 @@ describe('FeaturedWork', () => {
     });
   });
 
+  it('explains each project with an architecture diagram and a request flow', () => {
+    featured.forEach(p => {
+      const article = screen.getByRole('heading', { name: p.title }).closest('article');
+      const fig = within(article).getByRole('figure', { name: `How ${p.title} works` });
+      p.architecture.lanes.forEach(lane => {
+        expect(within(fig).getByRole('heading', { name: lane.name })).toBeInTheDocument();
+        lane.nodes.forEach(n => {
+          expect(fig).toHaveTextContent(n.name);
+          expect(fig).toHaveTextContent(n.detail);
+        });
+      });
+      p.architecture.links.forEach(l => expect(fig).toHaveTextContent(l));
+      const steps = within(fig).getAllByRole('listitem').filter(li => li.closest('.arch-flow'));
+      expect(steps).toHaveLength(p.architecture.flow.length);
+      p.architecture.flow.forEach((f, i) => expect(steps[i]).toHaveTextContent(f));
+    });
+  });
+
   it('links every featured project to its live site in a new tab', () => {
     featured.forEach(p => {
       const article = screen.getByRole('heading', { name: p.title }).closest('article');
