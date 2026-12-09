@@ -91,6 +91,11 @@ export default function FeaturedWork({ heading = 'Live projects', intro }) {
                 <div>
                   <CaseHead n={featured.indexOf(p) + 1} p={p} />
                   <p className="feat-desc">{p.description}</p>
+                  {p.highlights?.length > 0 && (
+                    <ul className="feat-points">
+                      {p.highlights.map(h => <li key={h}>{h}</li>)}
+                    </ul>
+                  )}
                   <Tags tags={p.tags} />
                 </div>
                 <div className="feat-actions">

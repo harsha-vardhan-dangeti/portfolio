@@ -49,7 +49,7 @@ export const about = {
   heading: "Background",
   paragraphs: [
     "I've spent 4 years building production backend systems at Qualcomm: Ruby on Rails services, Sidekiq and RabbitMQ pipelines, and storage automation across regional data centers. I designed a storage lifecycle that reclaimed 200 TB, added end-to-end message tracking that ended silent message loss during broker incidents, and led Rails upgrades plus a San Diego to Las Vegas data-center migration with zero data loss. I'm on call for the services I build.",
-    "My AI work applies the same discipline. Job Radar, my daily job-triage pipeline in LangGraph, combines deterministic pre-filtering with LLM fit scoring and a human-review gate before any action is taken. At Qualcomm I've presented on AI/ML, vector databases, AWS SageMaker and agentic AI development, and I was a finalist in the QBUZZ Hackathon 2025.",
+    "My AI work applies the same discipline. Job Hunt HQ, my job-search tracker, is written to each morning by a scheduled Claude Code agent: it reads job-alert emails, adds roles through a token-authenticated API, and tailors resumes from my master resume only. Deterministic checks keep it honest: an ATS score where a keyword counts only if my real resume backs it, and a fact check that flags anything the master doesn't contain. Sending and applying stay my decision. At Qualcomm I've presented on AI/ML, vector databases, AWS SageMaker and agentic AI development, and I was a finalist in the QBUZZ Hackathon 2025.",
   ],
   // Shown as the red quote panel.
   quote: {
@@ -205,8 +205,13 @@ export const projects = [
   },
   {
     title: "Job Hunt HQ",
-    kind: "Job-search tracker + API",
-    description: "Private job-search tracker on Next.js App Router and Supabase, with a token-authenticated REST API that a scheduled AI agent writes new roles into. Sign-in is restricted to an allow-listed Google account.",
+    kind: "AI agent + job tracker",
+    description: "Private job-search tracker on Next.js App Router and Supabase that a scheduled Claude Code agent writes to every morning through a token-authenticated REST API. Sign-in is restricted to an allow-listed Google account.",
+    highlights: [
+      "The agent reads Naukri and LinkedIn job-alert emails, adds new roles and saves each job description",
+      "Tailored resumes are built only from my master resume; missing skills are listed as gaps, never claimed",
+      "ATS score counts a keyword only if the master resume backs it, and a fact check flags anything it doesn't contain",
+    ],
     github: "https://github.com/harsha-vardhan-dangeti/job-hunt-hq",
     demo: "https://job-hunt-hq-pi.vercel.app",
     tags: ["Next.js", "React", "Supabase", "REST API"],
@@ -221,7 +226,7 @@ export const projects = [
         { name: "Vercel · Next.js", nodes: [
           { name: "Proxy gate", detail: "Sends anyone not signed in or not allow-listed to the login page" },
           { name: "REST API", detail: "Jobs, brief, resume, ATS score and agent progress routes" },
-          { name: "ATS scorer", detail: "Scores a tailored resume against the job description" },
+          { name: "Guardrails", detail: "ATS score and fact check, both measured against the master resume" },
         ] },
         { name: "Supabase", nodes: [
           { name: "Postgres", detail: "Jobs, the daily brief, the master resume and an events log" },
@@ -233,8 +238,8 @@ export const projects = [
       flow: [
         "Each morning the agent reads job-alert emails and searches, then writes roles with POST /api/jobs and PATCH merges.",
         "Every route, reads included, needs a bearer token or a signed-in session; without one it returns 401.",
-        "A Postgres trigger logs each change of stage, interview or message, so the funnel numbers come from data.",
-        "Run agent now fires the routine's API trigger, and the agent reports each step back to /api/agent/progress.",
+        "Resumes the agent tailors are scored and fact-checked against the master resume in code, not by the model.",
+        "Nothing is sent or applied for me: marking a message sent or a role applied is my click, and a Postgres trigger logs it.",
       ],
     },
     demoLocked: true,
@@ -263,7 +268,7 @@ export const strengths = [
   },
   {
     title: "LLM workflows",
-    text: "Job Radar: a LangGraph triage pipeline with deterministic pre-filtering, LLM fit scoring and a human-review gate before any action.",
+    text: "Job Hunt HQ: a scheduled Claude Code agent adds roles and tailors resumes through a REST API, held to deterministic ATS and fact-check rules, with sending left to me.",
   },
   {
     title: "Full stack product",

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { personal, hero, about, experience, projects, skills, certifications, talks } from '../data/portfolio';
+import { personal, hero, about, strengths, experience, projects, skills, certifications, talks } from '../data/portfolio';
 
 describe('personal', () => {
   it('has required identity fields', () => {
@@ -93,6 +93,12 @@ describe('experience', () => {
 describe('projects', () => {
   it('has at least one project', () => {
     expect(projects.length).toBeGreaterThan(0);
+  });
+
+  it('never claims a LangGraph pipeline or "Job Radar" project (no such code is public)', () => {
+    const text = JSON.stringify({ about, strengths, projects });
+    expect(text).not.toMatch(/Job Radar/i);
+    expect(text).not.toMatch(/LangGraph (pipeline|triage)|pipeline in LangGraph/i);
   });
 
   it('featured projects carry a one-line kind for the cards', () => {

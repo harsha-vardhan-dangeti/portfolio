@@ -25,7 +25,7 @@ export const pages = {
   },
   '/skills': {
     title: `Skills · ${NAME}`,
-    description: 'Rails, Sidekiq, RabbitMQ, Redis, React, Next.js, Supabase, LangGraph and more, each linked to the role or project where I used it.',
+    description: 'Rails, Sidekiq, RabbitMQ, Redis, React, Next.js, Supabase and AI agents, each linked to the role or project where I used it.',
   },
   '/achievements': {
     title: `Talks and achievements · ${NAME}`,

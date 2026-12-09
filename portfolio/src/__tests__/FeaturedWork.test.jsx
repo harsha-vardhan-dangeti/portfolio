@@ -51,6 +51,13 @@ describe('FeaturedWork', () => {
     });
   });
 
+  it('lists the highlights of every featured project, including ones without a screenshot', () => {
+    featured.filter(p => p.highlights?.length).forEach(p => {
+      const article = screen.getByRole('heading', { name: p.title }).closest('article');
+      p.highlights.forEach(h => expect(article).toHaveTextContent(h));
+    });
+  });
+
   it('links every featured project to its live site in a new tab', () => {
     featured.forEach(p => {
       const article = screen.getByRole('heading', { name: p.title }).closest('article');
