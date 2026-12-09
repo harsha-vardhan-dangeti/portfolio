@@ -35,9 +35,9 @@ describe('Hero', () => {
     expect(btn).toHaveAttribute('href', '#work');
   });
 
-  it('Resume PDF button links to resume', () => {
-    const btn = screen.getByText('Resume PDF').closest('a');
-    expect(btn).toHaveAttribute('href', personal.resumePdf);
+  it('second CTA emails me', () => {
+    const btn = screen.getByText('Email me').closest('a');
+    expect(btn).toHaveAttribute('href', `mailto:${personal.email}`);
   });
 
   it('shows the job title under the name', () => {

@@ -1,12 +1,14 @@
 import { talks } from '../data/portfolio';
 
-export default function Talks() {
+export default function Talks({ headingLevel = 2 } = {}) {
+  // 1 when this section opens its own page, 2 when it sits inside another.
+  const Title = `h${headingLevel}`;
   return (
     <section id="talks" aria-label="Talks and achievements">
       <div className="container">
         <div className="section-eyebrow r">/ talks & achievements</div>
         <div className="sec-head r d1">
-          <h2>Talks & Achievements</h2>
+          <Title className="h2">Talks & Achievements</Title>
           <span className="sec-rule" aria-hidden="true" />
         </div>
 

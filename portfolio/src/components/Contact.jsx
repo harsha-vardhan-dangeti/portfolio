@@ -1,7 +1,10 @@
 import { personal } from '../data/portfolio';
 import { IconEmail, IconLinkedIn, IconGithub, IconArrowRight } from './Icons';
 
-export default function Contact() {
+export default function Contact({ headingLevel = 2 } = {}) {
+  // 1 when this section opens its own page, 2 when it sits inside another.
+  const Title = `h${headingLevel}`;
+  const [emailUser, emailDomain] = personal.email.split('@');
   return (
     <section id="contact" aria-label="Contact">
       <div className="container">
@@ -10,7 +13,7 @@ export default function Contact() {
         <div className="contact-grid">
           <div className="contact-copy">
             <p className="contact-script r d1" aria-hidden="true">Say hello</p>
-            <h2 className="contact-title r d1">Let's build something.</h2>
+            <Title className="h2 contact-title r d1">Let's build something.</Title>
             <p className="contact-lede r d2">
               Open to backend and AI engineering roles: production services,
               message pipelines, and LLM workflows that hold up in production.
@@ -22,7 +25,7 @@ export default function Contact() {
             <span className="cp-label">Email me</span>
             <a href={`mailto:${personal.email}`} className="contact-email-btn">
               <IconEmail size={16} />
-              <span className="cp-email">{personal.email}</span>
+              <span className="cp-email">{emailUser}@<wbr />{emailDomain}</span>
               <span className="cp-go" aria-hidden="true"><IconArrowRight /></span>
             </a>
 

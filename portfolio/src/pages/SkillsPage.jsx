@@ -3,7 +3,7 @@ import Skills from '../components/Skills';
 export default function SkillsPage() {
   return (
     <div className="page-wrap">
-      <Skills />
+      <Skills headingLevel={1} />
     </div>
   );
 }

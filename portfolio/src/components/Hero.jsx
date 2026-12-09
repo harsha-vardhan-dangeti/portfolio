@@ -1,5 +1,5 @@
 import { personal, hero } from '../data/portfolio';
-import { IconArrowRight, IconDownload, IconGithub, IconLinkedIn, IconEmail, IconPin, IconSparkle } from './Icons';
+import { IconArrowRight, IconGithub, IconLinkedIn, IconEmail, IconPin, IconSparkle } from './Icons';
 
 export default function Hero() {
   const p = hero.portrait;
@@ -39,16 +39,17 @@ export default function Hero() {
             <strong>{hero.tagline.bold}</strong>{hero.tagline.rest}
           </p>
 
-          <div className="hero-ctas stagger s4">
+          {/* The nav already carries the resume, so the second action is a direct line. */}
+          <div className="hero-ctas stagger s3">
             <a href="#work" className="btn btn-primary">
               See live projects <IconArrowRight />
             </a>
-            <a href={personal.resumePdf} className="btn btn-ghost" target="_blank" rel="noopener">
-              Resume PDF <IconDownload />
+            <a href={`mailto:${personal.email}`} className="btn btn-ghost">
+              Email me <IconEmail size={15} />
             </a>
           </div>
 
-          <div className="hero-meta stagger s5">
+          <div className="hero-meta stagger s4">
             <span className="hero-loc"><IconPin size={13} />{personal.locationShort}</span>
             <span className="hero-meta-sep" aria-hidden="true" />
             <a href={personal.github.url} target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><IconGithub size={15} /></a>
@@ -59,12 +60,12 @@ export default function Hero() {
 
         {/* ── RIGHT: status and numbers ── */}
         <div className="hero-right">
-          <div className="hero-callout stagger s3">
+          <div className="hero-callout stagger s2">
             <span className="hero-callout-icon"><IconSparkle size={13} /></span>
             <span>{hero.badge}</span>
           </div>
 
-          <div className="hero-stats stagger s4" aria-label="Career highlights">
+          <div className="hero-stats stagger s3" aria-label="Career highlights">
             {hero.stats.map(s => (
               <div key={s.value} className="hero-stat">
                 <div className="stat-val">{s.value}</div>

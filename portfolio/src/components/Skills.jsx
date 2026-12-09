@@ -88,7 +88,9 @@ function ProofPanel({ skill, evidence, inline = false }) {
   );
 }
 
-export default function Skills() {
+export default function Skills({ headingLevel = 2 } = {}) {
+  // 1 when this section opens its own page, 2 when it sits inside another.
+  const Title = `h${headingLevel}`;
   const index = useMemo(
     () => buildSkillIndex(skills, { experience, projects, site: siteBuild }),
     [],
@@ -106,7 +108,7 @@ export default function Skills() {
       <div className="container">
         <div className="section-eyebrow r">/ skills</div>
         <div className="sec-head r d1">
-          <h2 className="sk-heading">Skills and where I&apos;ve used them</h2>
+          <Title className="h2 sk-heading">Skills and where I&apos;ve used them</Title>
           <span className="sec-rule" aria-hidden="true" />
         </div>
         <p className="sk-intro r d2">

@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { projects } from '../data/portfolio';
-import { IconArrowRight } from './Icons';
+import { IconArrowRight, IconExternal, IconGithub } from './Icons';
 
 const pad = n => String(n).padStart(2, '0');
 
-// Home-page teaser: one numbered card per live project. The full case studies
-// live on /projects; this just gets a reviewer into a running app in one click.
+// Home-page teaser: one numbered card per live project. Each card opens its
+// case study on /projects (how it works, what it shows), with the live app and
+// the code as smaller links underneath for anyone who wants to jump straight in.
 export default function SelectedProjects() {
   const featured = projects.filter(p => p.featured);
 
@@ -22,34 +23,36 @@ export default function SelectedProjects() {
         </div>
 
         <ol className="sel-grid" aria-label="Selected projects">
-          {featured.map((p, i) => {
-            // Job Hunt HQ is behind an allow-listed sign-in, so its card opens the code.
-            const href = p.demoLocked ? p.github : p.demo;
-            return (
-              <li key={p.title} className={`sel-item r d${Math.min(i + 1, 4)}`}>
-                <a href={href} className="sel-card" target="_blank" rel="noopener">
-                  <div className="sel-thumb">
-                    {p.image
-                      ? <img src={p.image} alt={p.imageAlt} loading="lazy" width="1040" height="650" />
-                      : (
-                        <div className="sel-poster" aria-hidden="true">
-                          <span className="sel-poster-word">{p.title}</span>
-                          <span className="sel-poster-note">Private app · open the code</span>
-                        </div>
-                      )}
+          {featured.map((p, i) => (
+            <li key={p.title} className={`sel-item r d${Math.min(i + 1, 4)}`}>
+              <Link to={`/projects#${p.slug}`} className="sel-card" aria-label={`${p.title}: ${p.kind}. Read the case study`}>
+                <div className="sel-thumb">
+                  <img src={p.image} alt="" loading="lazy" width="1040" height="650" />
+                </div>
+                <div className="sel-meta">
+                  <span className="sel-num">{pad(i + 1)}</span>
+                  <div className="sel-text">
+                    <h3 className="sel-name">{p.title}</h3>
+                    <p className="sel-kind">{p.kind}</p>
                   </div>
-                  <div className="sel-meta">
-                    <span className="sel-num">{pad(i + 1)}</span>
-                    <div className="sel-text">
-                      <h3 className="sel-name">{p.title}</h3>
-                      <p className="sel-kind">{p.kind}</p>
-                    </div>
-                    <span className="sel-arrow" aria-hidden="true"><IconArrowRight /></span>
-                  </div>
-                </a>
-              </li>
-            );
-          })}
+                  <span className="sel-arrow" aria-hidden="true"><IconArrowRight /></span>
+                </div>
+              </Link>
+              <div className="sel-links">
+                {!p.demoLocked && (
+                  <a href={p.demo} target="_blank" rel="noopener" aria-label={`${p.title} live site`}>
+                    <IconExternal /> Live
+                  </a>
+                )}
+                {p.github && p.github !== '#' && (
+                  <a href={p.github} target="_blank" rel="noopener" aria-label={`${p.title} code on GitHub`}>
+                    <IconGithub /> Code
+                  </a>
+                )}
+                {p.demoLocked && <span className="sel-private">Private app</span>}
+              </div>
+            </li>
+          ))}
         </ol>
       </div>
     </section>

@@ -112,7 +112,9 @@ function TopLangsCard({ data, loading }) {
   );
 }
 
-export default function GithubStats() {
+export default function GithubStats({ headingLevel = 2 } = {}) {
+  // 1 when this section opens its own page, 2 when it sits inside another.
+  const Title = `h${headingLevel}`;
   const { data, loading, error } = useGithubData(u);
 
   return (
@@ -120,7 +122,7 @@ export default function GithubStats() {
       <div className="container">
         <div className="section-eyebrow r">/ github</div>
         <div className="sec-head r d1" style={{ marginBottom: '1rem' }}>
-          <h2>GitHub Activity</h2>
+          <Title className="h2">GitHub Activity</Title>
           <span className="sec-rule" aria-hidden="true" />
         </div>
         <p className="r d2" style={{ marginBottom: '2.5rem', maxWidth: '48ch' }}>

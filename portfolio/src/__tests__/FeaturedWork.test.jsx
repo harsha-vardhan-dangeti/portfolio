@@ -80,8 +80,11 @@ describe('NowSnapshot', () => {
     render(<MemoryRouter><NowSnapshot /></MemoryRouter>);
     const job = experience.find(j => j.current);
     expect(screen.getByText(job.role, { exact: false })).toBeInTheDocument();
-    job.bullets.forEach(b => expect(screen.getByText(b)).toBeInTheDocument());
+    job.homeHighlights.forEach(n => {
+      expect(screen.getByText((_, el) => el.tagName === 'LI' && el.textContent === job.bullets[n])).toBeInTheDocument();
+    });
     expect(screen.getByRole('link', { name: /full experience/i })).toHaveAttribute('href', '/experience');
+    expect(screen.getByRole('link', { name: /3 more results/i })).toHaveAttribute('href', '/experience');
   });
 });
 

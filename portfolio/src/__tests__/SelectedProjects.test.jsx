@@ -28,18 +28,11 @@ describe('SelectedProjects (home teaser grid)', () => {
     });
   });
 
-  it('opens the live site, or the code when the app needs sign-in', () => {
+  it('shows each project\'s screenshot', () => {
     const cards = within(screen.getByRole('list', { name: 'Selected projects' })).getAllByRole('listitem');
     featured.forEach((p, i) => {
-      const link = within(cards[i]).getByRole('link');
-      expect(link).toHaveAttribute('href', p.demoLocked ? p.github : p.demo);
-      expect(link).toHaveAttribute('target', '_blank');
-    });
-  });
-
-  it('uses the screenshot when there is one', () => {
-    featured.filter(p => p.image).forEach(p => {
-      expect(screen.getByAltText(p.imageAlt)).toHaveAttribute('src', p.image);
+      // Decorative here: the card's link already names the project.
+      expect(cards[i].querySelector('img')).toHaveAttribute('src', p.image);
     });
   });
 });

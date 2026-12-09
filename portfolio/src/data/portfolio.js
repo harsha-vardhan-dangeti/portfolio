@@ -80,6 +80,8 @@ export const experience = [
     company: "Qualcomm",
     dates: "Dec 2024 — Present · ~2 yrs",
     current: true,
+    // The three results the home page shows; the rest are on /experience.
+    homeHighlights: [0, 2, 4],
     bullets: [
       "Designed and shipped a 3-stage automated storage lifecycle (archival, rebalancing, promotion) for ChipCode repositories across regional data centers, using scheduled Sidekiq workers to purge inactive repositories and delete expired archives. Reclaimed 200 TB of storage and cut manual cleanup effort by 80%.",
       "Automated the Export Compliance reporting process, saving global teams 2 weeks of manual work per cycle and speeding validation for the U.S. Government's biannual compliance review.",
@@ -117,7 +119,52 @@ export const experience = [
 
 export const projects = [
   {
+    title: "Job Hunt HQ",
+    slug: "job-hunt-hq",
+    kind: "AI agent + job tracker",
+    description: "Private job-search tracker on Next.js App Router and Supabase that a scheduled Claude Code agent writes to every morning through a token-authenticated REST API. Sign-in is restricted to an allow-listed Google account.",
+    highlights: [
+      "The agent reads Naukri and LinkedIn job-alert emails, adds new roles and saves each job description",
+      "Tailored resumes are built only from my master resume; missing skills are listed as gaps, never claimed",
+      "ATS score counts a keyword only if the master resume backs it, and a fact check flags anything it doesn't contain",
+    ],
+    github: "https://github.com/harsha-vardhan-dangeti/job-hunt-hq",
+    demo: "https://job-hunt-hq-pi.vercel.app",
+    tags: ["Next.js", "React", "Supabase", "REST API", "Vitest"],
+    icon: "briefcase",
+    featured: true,
+    architecture: {
+      lanes: [
+        { name: "Who writes", nodes: [
+          { name: "Me, in the browser", detail: "Google sign-in, one allow-listed account" },
+          { name: "Scheduled AI agent", detail: "A Claude Code routine that reads job alerts and adds roles each morning" },
+        ] },
+        { name: "Vercel · Next.js", nodes: [
+          { name: "Proxy gate", detail: "Sends anyone not signed in or not allow-listed to the login page" },
+          { name: "REST API", detail: "Jobs, brief, resume, ATS score and agent progress routes" },
+          { name: "Guardrails", detail: "ATS score and fact check, both measured against the master resume" },
+        ] },
+        { name: "Supabase", nodes: [
+          { name: "Postgres", detail: "Jobs, the daily brief, the master resume and an events log" },
+          { name: "Trigger", detail: "Logs every stage, interview and message change to events" },
+          { name: "Auth", detail: "Google sign-in; the app reads only the verified email" },
+        ] },
+      ],
+      links: ["Session cookie or bearer token", "Server-only secret key"],
+      flow: [
+        "Each morning the agent reads job-alert emails and searches, then writes roles with POST /api/jobs and PATCH merges.",
+        "Every route, reads included, needs a bearer token or a signed-in session; without one it returns 401.",
+        "Resumes the agent tailors are scored and fact-checked against the master resume in code, not by the model.",
+        "Nothing is sent or applied for me: marking a message sent or a role applied is my click, and a Postgres trigger logs it.",
+      ],
+    },
+    demoLocked: true,
+    image: "/projects/job-hunt-hq.webp",
+    imageAlt: "Job Hunt HQ pipeline board with roles grouped by stage, shown with sample data",
+  },
+  {
     title: "Tally",
+    slug: "tally",
     kind: "Expense tracker PWA",
     description: "Mobile-first PWA that answers \"what's safe to spend today?\". Works offline through a versioned service worker, syncs phone and laptop via Supabase with Google sign-in, and logs spends from plain text (\"lunch 350, split with arjun\") or receipt photos using in-browser Tesseract OCR.",
     github: "https://github.com/harsha-vardhan-dangeti/tally-web",
@@ -160,6 +207,7 @@ export const projects = [
   },
   {
     title: "Turtle Runners",
+    slug: "turtle-runners",
     kind: "Triathlon club platform",
     description: "Web app for a Hyderabad triathlon club: public landing page with a live countdown to the next session, member dashboard with RSVPs and training logs, and an admin console for events, members and testimonial moderation. Supabase Postgres with row-level security, Google OAuth, the Strava API and Google Maps.",
     github: "https://github.com/harsha-vardhan-dangeti/turtle-runners",
@@ -202,47 +250,6 @@ export const projects = [
       "Strava REST API imports members' running, cycling and swimming activity into one dashboard",
       "Admin console for events, members and testimonial moderation, with Google Maps for event locations",
     ],
-  },
-  {
-    title: "Job Hunt HQ",
-    kind: "AI agent + job tracker",
-    description: "Private job-search tracker on Next.js App Router and Supabase that a scheduled Claude Code agent writes to every morning through a token-authenticated REST API. Sign-in is restricted to an allow-listed Google account.",
-    highlights: [
-      "The agent reads Naukri and LinkedIn job-alert emails, adds new roles and saves each job description",
-      "Tailored resumes are built only from my master resume; missing skills are listed as gaps, never claimed",
-      "ATS score counts a keyword only if the master resume backs it, and a fact check flags anything it doesn't contain",
-    ],
-    github: "https://github.com/harsha-vardhan-dangeti/job-hunt-hq",
-    demo: "https://job-hunt-hq-pi.vercel.app",
-    tags: ["Next.js", "React", "Supabase", "REST API", "Vitest"],
-    icon: "briefcase",
-    featured: true,
-    architecture: {
-      lanes: [
-        { name: "Who writes", nodes: [
-          { name: "Me, in the browser", detail: "Google sign-in, one allow-listed account" },
-          { name: "Scheduled AI agent", detail: "A Claude Code routine that reads job alerts and adds roles each morning" },
-        ] },
-        { name: "Vercel · Next.js", nodes: [
-          { name: "Proxy gate", detail: "Sends anyone not signed in or not allow-listed to the login page" },
-          { name: "REST API", detail: "Jobs, brief, resume, ATS score and agent progress routes" },
-          { name: "Guardrails", detail: "ATS score and fact check, both measured against the master resume" },
-        ] },
-        { name: "Supabase", nodes: [
-          { name: "Postgres", detail: "Jobs, the daily brief, the master resume and an events log" },
-          { name: "Trigger", detail: "Logs every stage, interview and message change to events" },
-          { name: "Auth", detail: "Google sign-in; the app reads only the verified email" },
-        ] },
-      ],
-      links: ["Session cookie or bearer token", "Server-only secret key"],
-      flow: [
-        "Each morning the agent reads job-alert emails and searches, then writes roles with POST /api/jobs and PATCH merges.",
-        "Every route, reads included, needs a bearer token or a signed-in session; without one it returns 401.",
-        "Resumes the agent tailors are scored and fact-checked against the master resume in code, not by the model.",
-        "Nothing is sent or applied for me: marking a message sent or a role applied is my click, and a Postgres trigger logs it.",
-      ],
-    },
-    demoLocked: true,
   },
   // Only add a project here once it has public code or a live demo. Projects
   // without `featured: true` render in the grid on /projects.

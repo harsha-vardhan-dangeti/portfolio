@@ -5,13 +5,15 @@ import { IconSparkle, StepIcon } from './Icons';
 
 const pad = n => String(n).padStart(2, '0');
 
-export default function About() {
+export default function About({ headingLevel = 2 } = {}) {
+  // 1 when this section opens its own page, 2 when it sits inside another.
+  const Title = `h${headingLevel}`;
   return (
     <section id="about" aria-label="About">
       <div className="container">
         <div className="section-eyebrow r">/ about</div>
         <div className="sec-head r d1">
-          <h2>{about.heading}</h2>
+          <Title className="h2">{about.heading}</Title>
           <span className="sec-rule" aria-hidden="true" />
         </div>
 

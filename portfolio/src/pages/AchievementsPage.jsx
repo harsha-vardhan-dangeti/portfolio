@@ -5,7 +5,7 @@ import Talks from '../components/Talks';
 export default function AchievementsPage() {
   return (
     <div className="page-wrap">
-      <Talks />
+      <Talks headingLevel={1} />
       <div className="divider" />
       <Certifications />
     </div>

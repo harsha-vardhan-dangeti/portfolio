@@ -2,7 +2,9 @@ import { experience, education } from '../data/portfolio';
 
 const pad = n => String(n).padStart(2, '0');
 
-export default function Experience() {
+export default function Experience({ headingLevel = 2 } = {}) {
+  // 1 when this section opens its own page, 2 when it sits inside another.
+  const Title = `h${headingLevel}`;
   return (
     <section id="experience" aria-label="Work experience and education">
       <div className="container">
@@ -10,7 +12,7 @@ export default function Experience() {
         {/* ── Work History ── */}
         <div className="section-eyebrow r">/ experience</div>
         <div className="sec-head r d1">
-          <h2>Work History</h2>
+          <Title className="h2">Work History</Title>
           <span className="sec-rule" aria-hidden="true" />
         </div>
 
