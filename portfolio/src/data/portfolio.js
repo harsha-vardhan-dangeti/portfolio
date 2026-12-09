@@ -164,7 +164,7 @@ export const projects = [
     description: "Web app for a Hyderabad triathlon club: public landing page with a live countdown to the next session, member dashboard with RSVPs and training logs, and an admin console for events, members and testimonial moderation. Supabase Postgres with row-level security, Google OAuth, the Strava API and Google Maps.",
     github: "https://github.com/harsha-vardhan-dangeti/turtle-runners",
     demo: "https://turtlerunners.vercel.app",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Vitest"],
     icon: "users",
     featured: true,
     architecture: {
@@ -214,7 +214,7 @@ export const projects = [
     ],
     github: "https://github.com/harsha-vardhan-dangeti/job-hunt-hq",
     demo: "https://job-hunt-hq-pi.vercel.app",
-    tags: ["Next.js", "React", "Supabase", "REST API"],
+    tags: ["Next.js", "React", "Supabase", "REST API", "Vitest"],
     icon: "briefcase",
     featured: true,
     architecture: {
@@ -279,7 +279,7 @@ export const strengths = [
 // This portfolio is evidence too. Used by the skill explorer.
 export const siteBuild = {
   title: "This portfolio",
-  detail: "React SPA with client-side routing, serverless GitHub and Credly APIs on Vercel, and 160+ Vitest + React Testing Library tests.",
+  detail: "React SPA with client-side routing, serverless GitHub and Credly APIs on Vercel, and 200+ Vitest + React Testing Library tests run by GitHub Actions on every push.",
   tags: ["React", "React Router", "Vite", "JavaScript", "HTML/CSS", "Vitest", "React Testing Library", "REST APIs", "Git"],
 };
 

@@ -1,5 +1,7 @@
 # Portfolio — Harsha Vardhan Dangeti
 
+[![CI](https://github.com/harsha-vardhan-dangeti/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/harsha-vardhan-dangeti/portfolio/actions/workflows/ci.yml)
+
 Personal portfolio site built with React + Vite. Single-page app with
 client-side routing, a live GitHub stats dashboard, Credly certification
 badges, and a component test suite.

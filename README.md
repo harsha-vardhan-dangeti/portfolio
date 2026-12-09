@@ -1,5 +1,7 @@
 # Portfolio — React (Vite)
 
+[![CI](https://github.com/harsha-vardhan-dangeti/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/harsha-vardhan-dangeti/portfolio/actions/workflows/ci.yml)
+
 Personal portfolio for Harsha Vardhan Dangeti. Single-page React app built with Vite.
 
 ---
