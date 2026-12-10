@@ -67,8 +67,8 @@ describe('About', () => {
     expect(screen.getByText(about.quote.signature)).toBeInTheDocument();
   });
 
-  it('quote panel links through to the contact page', () => {
-    expect(screen.getByRole('link', { name: new RegExp(about.quote.cta, 'i') })).toHaveAttribute('href', '/contact');
+  it('quote panel links through to the contact section on Home', () => {
+    expect(screen.getByRole('link', { name: new RegExp(about.quote.cta, 'i') })).toHaveAttribute('href', '/#contact');
   });
 
   it('lists the build process as numbered steps, in order', () => {

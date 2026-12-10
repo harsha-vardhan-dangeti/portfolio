@@ -7,8 +7,6 @@ import AboutPage       from '../pages/AboutPage';
 import ExperiencePage  from '../pages/ExperiencePage';
 import ProjectsPage    from '../pages/ProjectsPage';
 import SkillsPage      from '../pages/SkillsPage';
-import AchievementsPage from '../pages/AchievementsPage';
-import ContactPage     from '../pages/ContactPage';
 
 // Helper to render a page inside a router
 const renderPage = (element) =>
@@ -19,6 +17,17 @@ describe('App routing', () => {
     render(<App />);
     expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['/achievements', '#achievements'],
+    ['/contact', '#contact'],
+  ])('sends the old %s page to its section on Home', (from, hash) => {
+    window.history.pushState({}, '', from);
+    render(<App />);
+    expect(window.location.pathname).toBe('/');
+    expect(window.location.hash).toBe(hash);
+    window.history.pushState({}, '', '/');
   });
 
   it('home route shows hero heading', () => {
@@ -53,20 +62,13 @@ describe('Page routes', () => {
     expect(screen.getByRole('heading', { name: "Skills and where I've used them" })).toBeInTheDocument();
   });
 
-  it('AchievementsPage renders Certifications and Talks headings', () => {
-    renderPage(<AchievementsPage />);
-    expect(screen.getByRole('heading', { name: 'Certifications' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Talks & Achievements' })).toBeInTheDocument();
-  });
-
-  it('AchievementsPage leads with talks, then certifications', () => {
-    renderPage(<AchievementsPage />);
-    const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent);
-    expect(headings.indexOf('Talks & Achievements')).toBeLessThan(headings.indexOf('Certifications'));
-  });
-
-  it('ContactPage renders heading', () => {
-    renderPage(<ContactPage />);
+  it('HomePage runs projects, right now, achievements, then contact', () => {
+    renderPage(<HomePage />);
+    const ids = [...document.querySelectorAll('main section[id], section[id]')].map(s => s.id);
+    const order = ['work', 'achievements', 'contact'].map(id => ids.indexOf(id));
+    order.forEach(i => expect(i).toBeGreaterThan(-1));
+    expect(order).toEqual([...order].sort((x, y) => x - y));
+    expect(screen.getByRole('heading', { level: 2, name: 'Achievements' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: "Let's build something." })).toBeInTheDocument();
   });
 });

@@ -1,27 +1,45 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
-import Certifications from '../components/Certifications';
-import { certifications, hiddenCertifications } from '../data/portfolio';
+import { render, screen, waitFor, within } from '@testing-library/react';
+import Achievements from '../components/Achievements';
+import { talks, certifications, hiddenCertifications } from '../data/portfolio';
 import linkedinCerts from '../data/linkedin-certifications.json';
 import { mergeCredentials, formatCertDate } from '../lib/credentials';
 
 const expected = mergeCredentials(certifications, linkedinCerts);
 
-describe('Certifications (Credly unreachable)', () => {
+describe('Achievements band (Credly unreachable)', () => {
   beforeEach(() => {
     localStorage.clear();
     vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'));
-    render(<Certifications />);
+    render(<Achievements />);
   });
   afterEach(() => vi.restoreAllMocks());
 
-  it('renders the section heading', () => {
-    expect(screen.getByRole('heading', { name: 'Certifications' })).toBeInTheDocument();
+  it('is one section, anchored for the nav and old /achievements links', () => {
+    const section = screen.getByRole('region', { name: 'Achievements' });
+    expect(section).toHaveAttribute('id', 'achievements');
+    expect(within(section).getByRole('heading', { level: 2, name: 'Achievements' })).toBeInTheDocument();
   });
 
-  it('falls back to the static and imported certifications', () => {
-    expect(document.querySelectorAll('.cert-card').length).toBe(expected.length);
-    expected.forEach(c => expect(screen.getByText(c.name)).toBeInTheDocument());
+  it('splits into talks and recognition, then certifications', () => {
+    const subs = screen.getAllByRole('heading', { level: 3 }).map(h => h.textContent);
+    expect(subs).toEqual(['Talks & recognition', 'Certifications']);
+  });
+
+  it('numbers each talk and gives it a heading, meta line and description', () => {
+    const cards = document.querySelectorAll('.talk-card');
+    expect(cards).toHaveLength(talks.length);
+    talks.forEach((t, i) => {
+      expect(cards[i]).toHaveTextContent(String(i + 1).padStart(2, '0'));
+      expect(screen.getByRole('heading', { level: 4, name: t.title })).toBeInTheDocument();
+      expect(screen.getByText(t.meta)).toBeInTheDocument();
+      expect(screen.getByText(t.description)).toBeInTheDocument();
+    });
+  });
+
+  it('falls back to the static and imported certifications, newest first', () => {
+    const names = [...document.querySelectorAll('.cert-name')].map(n => n.textContent);
+    expect(names).toEqual(expected.map(c => c.name));
   });
 
   it('renders each issuer and a readable date', () => {
@@ -31,26 +49,21 @@ describe('Certifications (Credly unreachable)', () => {
     });
   });
 
-  it('lists newest first', () => {
-    const names = [...document.querySelectorAll('.cert-name')].map(n => n.textContent);
-    expect(names).toEqual(expected.map(c => c.name));
-  });
-
-  it('gives every card a working credential link', () => {
+  it('gives every certificate a working credential link', () => {
     const links = screen.getAllByText('View credential').map(t => t.closest('a'));
-    expect(links.length).toBe(expected.length);
+    expect(links).toHaveLength(expected.length);
     links.forEach(a => expect(a.getAttribute('href')).toMatch(/^https:\/\//));
   });
 });
 
-describe('Certifications (live Credly)', () => {
+describe('Achievements band (live Credly)', () => {
   afterEach(() => vi.restoreAllMocks());
 
   it('adds a new Credly badge without dropping hand-added entries', async () => {
     localStorage.clear();
     const fresh = { issuer: 'Google', name: 'Brand New Badge', date: '2026-11-01', url: 'https://www.credly.com/badges/new', image: null, source: 'credly' };
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true, json: async () => ({ badges: [fresh] }) });
-    render(<Certifications />);
+    render(<Achievements />);
     expect(await screen.findByText('Brand New Badge')).toBeInTheDocument();
     await waitFor(() => {
       certifications.forEach(c => expect(screen.getByText(c.name)).toBeInTheDocument());
@@ -65,7 +78,7 @@ describe('Certifications (live Credly)', () => {
     }));
     const keep = { issuer: 'IBM', name: 'Kept Badge', date: '2026-10-01', url: 'https://www.credly.com/badges/keep', image: null, source: 'credly' };
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true, json: async () => ({ badges: [...hidden, keep] }) });
-    render(<Certifications />);
+    render(<Achievements />);
     expect(await screen.findByText('Kept Badge')).toBeInTheDocument();
     hiddenCertifications.forEach(name => expect(screen.queryByText(name)).not.toBeInTheDocument());
   });

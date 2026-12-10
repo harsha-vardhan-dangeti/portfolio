@@ -21,16 +21,20 @@
       "destination": "/skills/index.html"
     },
     {
-      "source": "/achievements",
-      "destination": "/achievements/index.html"
-    },
-    {
       "source": "/github",
       "destination": "/github/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/achievements",
+      "destination": "/#achievements",
+      "permanent": true
     },
     {
       "source": "/contact",
-      "destination": "/contact/index.html"
+      "destination": "/#contact",
+      "permanent": true
     }
   ]
 }

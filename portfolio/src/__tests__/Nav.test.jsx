@@ -19,9 +19,36 @@ describe('Nav', () => {
 
   it('renders all desktop nav links', () => {
     renderNav();
-    ['Home', 'About', 'Experience', 'Projects', 'Skills', 'Achievements', 'GitHub', 'Contact'].forEach(label => {
+    ['Home', 'About', 'Experience', 'Projects', 'Skills', 'GitHub', 'Contact'].forEach(label => {
       expect(screen.getAllByText(label).length).toBeGreaterThan(0);
     });
+  });
+
+  it('has no Achievements page link; achievements now live on Home', () => {
+    renderNav();
+    expect(screen.queryByRole('link', { name: 'Achievements' })).not.toBeInTheDocument();
+  });
+
+  it('points Contact at the contact section on Home, in both menus', () => {
+    renderNav();
+    const links = screen.getAllByRole('link', { name: 'Contact' });
+    expect(links).toHaveLength(2);
+    links.forEach(a => expect(a).toHaveAttribute('href', '/#contact'));
+  });
+
+  it('scrolls to Contact even when the URL already ends in #contact', () => {
+    const target = document.createElement('section');
+    target.id = 'contact';
+    target.scrollIntoView = vi.fn();
+    document.body.appendChild(target);
+    render(
+      <MemoryRouter initialEntries={['/#contact']}>
+        <Nav theme="dark" onToggleTheme={vi.fn()} />
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getAllByRole('link', { name: 'Contact' })[0]);
+    expect(target.scrollIntoView).toHaveBeenCalled();
+    target.remove();
   });
 
   it('renders the Resume button', () => {

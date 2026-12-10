@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { useTheme } from './hooks/useTheme';
 import { useScrollReveal } from './hooks/useScrollReveal';
 import { usePageMeta } from './hooks/usePageMeta';
@@ -11,10 +11,9 @@ import AboutPage       from './pages/AboutPage';
 import ExperiencePage  from './pages/ExperiencePage';
 import ProjectsPage    from './pages/ProjectsPage';
 import SkillsPage      from './pages/SkillsPage';
-import AchievementsPage from './pages/AchievementsPage';
 import GithubPage      from './pages/GithubPage';
-import ContactPage     from './pages/ContactPage';
 import NotFoundPage    from './pages/NotFoundPage';
+import { legacyRedirects } from './data/redirects';
 
 // Must live inside the router to access useLocation
 function Inner() {
@@ -33,9 +32,10 @@ function Inner() {
           <Route path="/experience"   element={<ExperiencePage />} />
           <Route path="/projects"     element={<ProjectsPage />} />
           <Route path="/skills"       element={<SkillsPage />} />
-          <Route path="/achievements" element={<AchievementsPage />} />
           <Route path="/github"       element={<GithubPage />} />
-          <Route path="/contact"      element={<ContactPage />} />
+          {Object.entries(legacyRedirects).map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate to={to} replace />} />
+          ))}
           <Route path="*"             element={<NotFoundPage />} />
         </Routes>
       </main>

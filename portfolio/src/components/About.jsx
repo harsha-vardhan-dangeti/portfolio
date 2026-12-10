@@ -73,7 +73,7 @@ export default function About({ headingLevel = 2 } = {}) {
             <span className="qp-mark" aria-hidden="true">“</span>
             <blockquote><p>{about.quote.text}</p></blockquote>
             <figcaption className="qp-sign">{about.quote.signature}</figcaption>
-            <Link to="/contact" className="qp-cta">
+            <Link to="/#contact" className="qp-cta">
               {about.quote.cta} <IconSparkle size={12} />
             </Link>
           </figure>

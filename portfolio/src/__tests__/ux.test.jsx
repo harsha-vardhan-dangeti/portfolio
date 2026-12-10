@@ -14,9 +14,7 @@ import AboutPage from '../pages/AboutPage';
 import ExperiencePage from '../pages/ExperiencePage';
 import ProjectsPage from '../pages/ProjectsPage';
 import SkillsPage from '../pages/SkillsPage';
-import AchievementsPage from '../pages/AchievementsPage';
 import GithubPage from '../pages/GithubPage';
-import ContactPage from '../pages/ContactPage';
 import HomePage from '../pages/HomePage';
 
 const css = readFileSync(resolve(process.cwd(), 'src/styles/index.css'), 'utf8');
@@ -199,9 +197,7 @@ describe('every page has one h1', () => {
     ['experience', ExperiencePage],
     ['projects', ProjectsPage],
     ['skills', SkillsPage],
-    ['achievements', AchievementsPage],
     ['github', GithubPage],
-    ['contact', ContactPage],
   ])('%s', (_, Page) => {
     wrap(<Page />);
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);

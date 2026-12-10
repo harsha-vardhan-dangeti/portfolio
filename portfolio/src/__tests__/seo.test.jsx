@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { SITE_URL, pages, notFoundPage, metaFor } from '../data/seo';
+import { legacyRedirects } from '../data/redirects';
 import { renderHead } from '../lib/pageHead';
 import { usePageMeta } from '../hooks/usePageMeta';
 import App from '../App';
@@ -37,6 +38,16 @@ describe('page metadata', () => {
       expect(rewrites).toContainEqual({ source: p, destination: `${p}/index.html` });
     });
     rewrites.forEach(r => expect(r.source).not.toMatch(/[(*]/));
+  });
+
+  it('permanently redirects the retired pages to their sections on Home', () => {
+    const config = JSON.parse(readFileSync(resolve(process.cwd(), 'vercel.json'), 'utf8'));
+    Object.entries(legacyRedirects).forEach(([from, to]) => {
+      expect(pages[from], from).toBeUndefined();
+      expect(config.redirects).toContainEqual({ source: from, destination: to, permanent: true });
+      expect(config.rewrites.map(r => r.source)).not.toContain(from);
+    });
+    expect(Object.keys(legacyRedirects).sort()).toEqual(['/achievements', '/contact']);
   });
 
   it('falls back to the not-found page for unknown paths', () => {
@@ -84,7 +95,7 @@ describe('renderHead (build-time HTML per route)', () => {
   });
 
   it('escapes quotes and ampersands in values', () => {
-    const html = renderHead(indexHtml, '/achievements');
+    const html = renderHead(indexHtml, '/skills');
     expect(html).not.toMatch(/content="[^"]*&(?!amp;|quot;|lt;|gt;)/);
   });
 });

@@ -27,17 +27,9 @@ export const pages = {
     title: `Skills · ${NAME}`,
     description: 'Rails, Sidekiq, RabbitMQ, Redis, React, Next.js, Supabase and AI agents, each linked to the role or project where I used it.',
   },
-  '/achievements': {
-    title: `Talks and achievements · ${NAME}`,
-    description: 'Qualcomm QBUZZ Hackathon 2025 finalist, internal tech talks on AI/ML, vector databases, AWS and agentic AI, and certifications.',
-  },
   '/github': {
     title: `GitHub activity · ${NAME}`,
     description: 'Live GitHub stats for @harsha-vardhan-dangeti: public repos, recent commits, most used languages and the contribution streak.',
-  },
-  '/contact': {
-    title: `Contact · ${NAME}`,
-    description: 'Open to backend and AI engineering roles, remote or hybrid. Reach me by email, LinkedIn or GitHub.',
   },
 };
 
