@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { fetchGithubStats, fetchRecentCommits } from '../lib/githubStats';
+import { fetchGithubStats, fetchRecentCommits, fetchStreak } from '../lib/githubStats';
 import handler from '../../api/github.js';
 
 const mockFetch = vi.fn();
@@ -50,6 +50,36 @@ describe('fetchGithubStats', () => {
   });
 });
 
+const streakJson = {
+  mode: 'daily', totalContributions: 275, firstContribution: '2021-02-20',
+  longestStreak: { start: '2026-09-12', end: '2026-09-19', length: 8 },
+  currentStreak: { start: '2026-12-08', end: '2026-12-10', length: 3 },
+};
+
+describe('fetchStreak', () => {
+  it('reads the streak service JSON for the user and keeps only what the page shows', async () => {
+    mockFetch.mockImplementation(() => ok(streakJson));
+    expect(await fetchStreak('octo')).toEqual({
+      total: 275, since: '2021-02-20',
+      current: { length: 3, start: '2026-12-08', end: '2026-12-10' },
+      longest: { length: 8, start: '2026-09-12', end: '2026-09-19' },
+    });
+    const url = mockFetch.mock.calls.at(-1)[0];
+    expect(url).toContain('streak-stats.demolab.com');
+    expect(url).toContain('user=octo');
+    expect(url).toContain('type=json');
+  });
+
+  it('returns null on an error status, a thrown fetch, or an unexpected shape', async () => {
+    mockFetch.mockResolvedValueOnce({ ok: false, status: 500 });
+    expect(await fetchStreak('octo')).toBeNull();
+    mockFetch.mockRejectedValueOnce(new Error('down'));
+    expect(await fetchStreak('octo')).toBeNull();
+    mockFetch.mockImplementationOnce(() => ok({ error: 'User not found' }));
+    expect(await fetchStreak('octo')).toBeNull();
+  });
+});
+
 describe('api/github handler', () => {
   const mockRes = () => {
     const res = { headers: {} };
@@ -66,6 +96,21 @@ describe('api/github handler', () => {
     expect(res.statusCode).toBe(200);
     expect(res.body).toMatchObject({ recentCommits: 69, authed: false, totalContributions: null });
     expect(res.headers['Cache-Control']).toContain('s-maxage=300');
+  });
+
+  it('includes the contribution streak, fetched server-side because the service sends no CORS header', async () => {
+    mockFetch.mockImplementation(url => (url.includes('streak-stats') ? ok(streakJson) : happyGithub(url)));
+    const res = mockRes();
+    await handler({ query: {} }, res);
+    expect(res.body.streak).toMatchObject({ total: 275, current: { length: 3 }, longest: { length: 8 } });
+  });
+
+  it('still returns stats with streak null when the streak service fails', async () => {
+    mockFetch.mockImplementation(url => (url.includes('streak-stats') ? Promise.reject(new Error('down')) : happyGithub(url)));
+    const res = mockRes();
+    await handler({ query: {} }, res);
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toMatchObject({ recentCommits: 69, streak: null });
   });
 
   it('returns 504 and does not cache when GitHub times out', async () => {

@@ -4,12 +4,12 @@ import { fetchGithubStats } from '../lib/githubStats';
 const CACHE_KEY = 'hvd-github-stats';
 const CACHE_TTL = 5 * 60 * 1000; // 5 minutes — matches the edge cache
 
-// Direct browser fetch — fallback when the serverless proxy (/api/github) is
+// Direct browser fetch (no streak: that service blocks browser calls) — fallback when the serverless proxy (/api/github) is
 // unavailable or failing (e.g. plain `vite dev`, or GitHub timing out from
 // Vercel). Subject to the 60 req/hour per-visitor unauthenticated limit.
 async function fetchDirect(username) {
   const stats = await fetchGithubStats(username, { Accept: 'application/vnd.github+json' });
-  return { ...stats, totalContributions: null };
+  return { ...stats, totalContributions: null, streak: null };
 }
 
 // Prefer the serverless proxy (token-authed + edge-cached + accurate yearly

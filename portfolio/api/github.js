@@ -9,7 +9,7 @@
 // read scope is enough). Without it, the function still works via the REST
 // API; total contributions just come back null.
 
-import { fetchGithubStats, ghFetch } from '../src/lib/githubStats.js';
+import { fetchGithubStats, fetchStreak, ghFetch } from '../src/lib/githubStats.js';
 
 // Real total contributions over the last year — only available via GraphQL,
 // which requires a token. Returns null if no token or the call fails.
@@ -44,9 +44,10 @@ export default async function handler(req, res) {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   try {
-    const [stats, totalContributions] = await Promise.all([
+    const [stats, totalContributions, streak] = await Promise.all([
       fetchGithubStats(username, headers),
       fetchContributions(username, token),
+      fetchStreak(username),
     ]);
 
     // Fresh for 5 min at the edge; serve stale up to 1h while revalidating.
@@ -54,6 +55,7 @@ export default async function handler(req, res) {
     res.status(200).json({
       ...stats,
       totalContributions,
+      streak,
       authed:      Boolean(token),
       generatedAt: new Date().toISOString(),
     });

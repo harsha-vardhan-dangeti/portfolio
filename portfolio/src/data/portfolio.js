@@ -350,9 +350,9 @@ export const githubStats = {
     { label: 'Public Repos',    key: 'publicRepos',   icon: 'folder' },
     { label: 'Total Stars',     key: 'totalStars',    icon: 'star'   },
     // Label/value resolved at runtime: accurate "Contributions (1y)" when a
-    // token is configured, else the "Commits (90d)" events-feed proxy.
+    // token is configured, else the "Commits (90d)" commit-search count.
     { label: 'Commits (90d)',   key: 'recentCommits', icon: 'commit' },
-    { label: 'Followers',       key: 'followers',     icon: 'pr'     },
+    { label: 'Followers',       key: 'followers',     icon: 'people' },
   ],
 };
 

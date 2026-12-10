@@ -60,6 +60,27 @@ export async function fetchRecentCommits(username, headers, days = 90) {
   }
 }
 
+// Contribution streak from streak-stats.demolab.com (the service behind the
+// old streak image). Its JSON has no CORS header, so only the serverless proxy
+// can call it. Returns null on any failure or unexpected shape.
+export async function fetchStreak(username) {
+  const url = `https://streak-stats.demolab.com/?user=${encodeURIComponent(username)}&type=json`;
+  try {
+    const res = await ghFetch(url, { Accept: 'application/json' });
+    if (!res.ok) return null;
+    const j = await res.json();
+    const span = s => (s && typeof s.length === 'number'
+      ? { length: s.length, start: s.start, end: s.end }
+      : null);
+    const current = span(j?.currentStreak);
+    const longest = span(j?.longestStreak);
+    if (typeof j?.totalContributions !== 'number' || !current || !longest) return null;
+    return { total: j.totalContributions, since: j.firstContribution ?? null, current, longest };
+  } catch {
+    return null;
+  }
+}
+
 // Core stats from the REST API. Throws (with .status when GitHub answered)
 // if the user lookup fails; repos and commit count degrade gracefully.
 export async function fetchGithubStats(username, headers) {

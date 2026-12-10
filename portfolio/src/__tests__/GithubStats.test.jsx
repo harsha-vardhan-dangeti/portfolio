@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import GithubStats from '../components/GithubStats';
 import { githubStats } from '../data/portfolio';
@@ -102,15 +102,20 @@ describe('GithubStats', () => {
     });
   });
 
-  it('renders overview card rows', async () => {
+  it('shows each stat once, with no duplicate overview card', async () => {
     setupFetch();
     renderGithub();
-    await waitFor(() => {
-      expect(screen.getAllByText('Public Repos').length).toBeGreaterThan(0);
-      expect(screen.getAllByText('Total Stars').length).toBeGreaterThan(0);
-      expect(screen.getAllByText('Commits (90d)').length).toBeGreaterThan(0);
-      expect(screen.getAllByText('Followers').length).toBeGreaterThan(0);
-    });
+    await waitFor(() => screen.getAllByText('17'));
+    expect(screen.getAllByText('17')).toHaveLength(1);
+    expect(screen.getAllByText('Public Repos')).toHaveLength(1);
+    expect(screen.queryByText(/total forks/i)).not.toBeInTheDocument();
+  });
+
+  it('lists the stats as one labelled strip', async () => {
+    setupFetch();
+    renderGithub();
+    const strip = screen.getByRole('list', { name: /github numbers/i });
+    expect(within(strip).getAllByRole('listitem')).toHaveLength(githubStats.highlights.length);
   });
 
   it('serves from session cache without refetching on remount', async () => {
@@ -172,10 +177,47 @@ describe('GithubStats', () => {
     );
   });
 
-  it('renders streak image', () => {
+  it('falls back to the streak image when the proxy has no streak data', async () => {
     setupFetch();
     renderGithub();
-    expect(screen.getByAltText('GitHub streak')).toBeInTheDocument();
+    await waitFor(() => screen.getAllByText('17'));
+    expect(screen.getByAltText(/github contribution streak/i)).toBeInTheDocument();
+  });
+
+  it('renders the streak natively, in the site type, when the proxy has it', async () => {
+    mockFetch.mockImplementation(() => Promise.resolve({ ok: true, json: async () => ({
+      ...apiPayload,
+      streak: {
+        total: 275, since: '2021-02-20',
+        current: { length: 3, start: '2026-12-08', end: '2026-12-10' },
+        longest: { length: 8, start: '2026-09-12', end: '2026-09-19' },
+      },
+    }) }));
+    renderGithub();
+    const panel = await screen.findByRole('region', { name: /contribution streak/i });
+    expect(within(panel).getByText('275')).toBeInTheDocument();
+    expect(within(panel).getByText(/since feb 2021/i)).toBeInTheDocument();
+    expect(within(panel).getByText('3')).toBeInTheDocument();
+    expect(within(panel).getByText(/dec 8 – dec 10/i)).toBeInTheDocument();
+    expect(within(panel).getByText('8')).toBeInTheDocument();
+    expect(within(panel).getByText(/sep 12 – sep 19/i)).toBeInTheDocument();
+    expect(screen.queryByAltText(/streak/i)).not.toBeInTheDocument();
+  });
+
+  it('colours languages with theme shades, not GitHub language colours', async () => {
+    setupFetch();
+    renderGithub();
+    await waitFor(() => screen.getAllByText('Ruby'));
+    const inline = [...document.querySelectorAll('[style]')].map(e => e.getAttribute('style')).join(' ');
+    expect(inline).not.toMatch(/#CC342D|#3572A5/i);
+    expect(document.querySelectorAll('.gh-lang-seg')).toHaveLength(apiPayload.topLangs.length);
+  });
+
+  it('keeps the profile handle from breaking mid-name', () => {
+    setupFetch();
+    renderGithub();
+    const handle = screen.getAllByRole('link', { name: `@${githubStats.username}` })[0];
+    expect(handle).toHaveClass('gh-handle');
   });
 
   it('all highlight card labels are present', async () => {
