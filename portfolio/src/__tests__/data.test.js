@@ -56,7 +56,11 @@ describe('about', () => {
   it('has heading and paragraphs', () => {
     expect(about.heading).toBeTruthy();
     expect(about.paragraphs.length).toBeGreaterThan(0);
-    about.paragraphs.forEach(p => expect(p).toBeTruthy());
+    expect(about.lead).toBeTruthy();
+    about.paragraphs.forEach(p => {
+      expect(p.label).toBeTruthy();
+      expect(p.text).toBeTruthy();
+    });
   });
 
   it('has facts with label and value', () => {

@@ -1,14 +1,7 @@
 import { Link } from 'react-router-dom';
 import { experience } from '../data/portfolio';
 import { IconArrowRight } from './Icons';
-
-// A result's headline figure: "200 TB", "80%", "8,000+", "500+".
-const FIGURE = /(\d[\d,.]*(?:\s?TB|%|\+))/;
-
-/** The bullet with its figures in <strong>, so a skim still catches the numbers. */
-function withFigures(text) {
-  return text.split(FIGURE).map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
-}
+import { withFigures } from '../lib/figures';
 
 // One-glance answer to "what do you do today?" for the home page: three picked
 // results, with the full role on /experience.

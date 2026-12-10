@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { about } from '../data/portfolio';
-import Avatar from './Avatar';
+import { about, personal } from '../data/portfolio';
+import { withFigures } from '../lib/figures';
 import { IconSparkle, StepIcon } from './Icons';
 
 const pad = n => String(n).padStart(2, '0');
@@ -19,25 +19,38 @@ export default function About({ headingLevel = 2 } = {}) {
 
         <div className="about-grid">
           <div className="about-text">
+            <p className="about-lead r d1">{about.lead}</p>
             {about.paragraphs.map((p, i) => (
-              <p key={i} className={`r d${i + 1}`}>{p}</p>
+              <div key={p.label} className={`about-block r d${i + 2}`}>
+                <span className="about-kicker">{pad(i + 1)} / {p.label}</span>
+                <p>{withFigures(p.text)}</p>
+              </div>
             ))}
           </div>
 
-          <aside className="about-card r d2" aria-label="Quick facts">
-            <Avatar />
-            {about.facts.map((f, i) => (
-              <div key={i} className="about-row">
-                <div className="row-lbl">{f.label}</div>
-                <div className="row-val">
-                  {f.highlight
-                    ? <span className="avail-dot">{f.value}</span>
-                    : f.value}
-                </div>
-              </div>
-            ))}
-          </aside>
+          {/* Poster-style portrait: square photo, a red block offset behind it,
+              and a caption strip in the site's mono/display type. */}
+          <figure className="about-portrait r d2" aria-labelledby="about-portrait-name">
+            <div className="ap-frame">
+              <img src={personal.avatar} alt={personal.name} width="480" height="480" loading="lazy" />
+            </div>
+            <figcaption className="ap-cap">
+              <span className="ap-name" id="about-portrait-name">{personal.name}</span>
+              <span className="ap-role">{personal.title}</span>
+            </figcaption>
+          </figure>
         </div>
+
+        <dl className="about-facts r d2" aria-label="Quick facts">
+          {about.facts.map(f => (
+            <div key={f.label} className="about-fact">
+              <dt className="row-lbl">{f.label}</dt>
+              <dd className="row-val">
+                {f.highlight ? <span className="avail-dot">{f.value}</span> : f.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         <div className="about-lower">
           <div className="process r d1">

@@ -47,9 +47,11 @@ export const hero = {
 
 export const about = {
   heading: "Background",
+  // The one line a skimmer reads; it echoes the hero tagline.
+  lead: "Four years building production backends at Qualcomm. Now applying the same discipline to LLM workflows.",
   paragraphs: [
-    "I've spent 4 years building production backend systems at Qualcomm: Ruby on Rails services, Sidekiq and RabbitMQ pipelines, and storage automation across regional data centers. I designed a storage lifecycle that reclaimed 200 TB, added end-to-end message tracking that ended silent message loss during broker incidents, and led Rails upgrades plus a San Diego to Las Vegas data-center migration with zero data loss. I'm on call for the services I build.",
-    "My AI work applies the same discipline. Job Hunt HQ, my job-search tracker, is written to each morning by a scheduled Claude Code agent: it reads job-alert emails, adds roles through a token-authenticated API, and tailors resumes from my master resume only. Deterministic checks keep it honest: an ATS score where a keyword counts only if my real resume backs it, and a fact check that flags anything the master doesn't contain. Sending and applying stay my decision. At Qualcomm I've presented on AI/ML, vector databases, AWS SageMaker and agentic AI development, and I was a finalist in the QBUZZ Hackathon 2025.",
+    { label: "Backend", text: "At Qualcomm I build Ruby on Rails services, Sidekiq and RabbitMQ pipelines, and storage automation across regional data centers. I designed a storage lifecycle that reclaimed 200 TB, added end-to-end message tracking that ended silent message loss during broker incidents, and led Rails upgrades plus a San Diego to Las Vegas data-center migration with zero data loss. I'm on call for the services I build." },
+    { label: "AI work", text: "Job Hunt HQ, my job-search tracker, is written to each morning by a scheduled Claude Code agent: it reads job-alert emails, adds roles through a token-authenticated API, and tailors resumes from my master resume only. Deterministic checks keep it honest: an ATS score where a keyword counts only if my real resume backs it, and a fact check that flags anything the master doesn't contain. Sending and applying stay my decision. At Qualcomm I've presented on AI/ML, vector databases, AWS SageMaker and agentic AI development, and I was a finalist in the QBUZZ Hackathon 2025." },
   ],
   // Shown as the red quote panel.
   quote: {

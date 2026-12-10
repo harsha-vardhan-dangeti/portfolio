@@ -1,8 +1,13 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import About from '../components/About';
-import { about } from '../data/portfolio';
+import { about, personal } from '../data/portfolio';
+
+const css = readFileSync(resolve(process.cwd(), 'src/styles/index.css'), 'utf8');
+const byText = text => (_, el) => el.textContent === text && el.tagName === 'P';
 
 describe('About', () => {
   beforeEach(() => render(<MemoryRouter><About /></MemoryRouter>));
@@ -11,30 +16,49 @@ describe('About', () => {
     expect(screen.getByRole('heading', { name: about.heading })).toBeInTheDocument();
   });
 
-  it('renders all bio paragraphs', () => {
-    about.paragraphs.forEach(p => {
-      expect(screen.getByText(p)).toBeInTheDocument();
+  it('opens with a one-line lead', () => {
+    expect(screen.getByText(byText(about.lead))).toHaveClass('about-lead');
+  });
+
+  it('renders each bio paragraph under its label', () => {
+    about.paragraphs.forEach((p, i) => {
+      const block = screen.getByText(byText(p.text)).closest('.about-block');
+      expect(block).toHaveTextContent(p.label);
+      expect(block).toHaveTextContent(String(i + 1).padStart(2, '0'));
     });
   });
 
-  it('renders all fact labels', () => {
+  it('makes the figures in the bio stand out', () => {
+    const strong = [...document.querySelectorAll('.about-block strong')].map(el => el.textContent);
+    expect(strong).toContain('200 TB');
+  });
+
+  it('shows the portrait as a framed photo with a caption', () => {
+    const fig = screen.getByRole('figure', { name: /harsha/i });
+    const img = within(fig).getByRole('img', { name: personal.name });
+    expect(img).toHaveAttribute('src', personal.avatar);
+    expect(img).toHaveAttribute('width');
+    expect(img).toHaveAttribute('height');
+  });
+
+  it('lists every fact as a label and value', () => {
+    const facts = screen.getByLabelText('Quick facts');
+    expect(facts.tagName).toBe('DL');
     about.facts.forEach(f => {
-      expect(screen.getByText(f.label)).toBeInTheDocument();
+      expect(within(facts).getByText(f.label)).toBeInTheDocument();
+      expect(within(facts).getByText(f.value)).toBeInTheDocument();
     });
   });
 
-  it('renders all fact values', () => {
-    about.facts.forEach(f => {
-      expect(screen.getByText(f.value)).toBeInTheDocument();
-    });
-  });
-
-  it('renders highlighted fact with avail-dot class', () => {
+  it('marks the availability fact with a status dot', () => {
     const highlighted = about.facts.find(f => f.highlight);
-    if (highlighted) {
-      const el = screen.getByText(highlighted.value);
-      expect(el).toHaveClass('avail-dot');
-    }
+    expect(screen.getByText(highlighted.value)).toHaveClass('avail-dot');
+  });
+
+  it('keeps the status dot in the theme red, not green', () => {
+    const rule = css.slice(css.indexOf('.avail-dot::before')).split('}')[0];
+    expect(rule).toMatch(/var\(--accent\)/);
+    expect(css).not.toMatch(/#22c55e/i);
   });
 
   it('pulls the philosophy line into a quote with a signature', () => {
