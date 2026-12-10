@@ -80,6 +80,17 @@ describe('real portfolio data', () => {
   it('ranks the core production skills in the top tier', () => {
     ['Ruby on Rails', 'Python'].forEach(s => expect(index[s].tier).toBe('high'));
   });
+
+  it('counts the Job Hunt HQ agent as agentic-workflow evidence, quoting the agent sentence', () => {
+    const e = index['Agentic workflows'];
+    const jhq = e.items.find(i => i.title === 'Job Hunt HQ');
+    expect(jhq).toBeDefined();
+    expect(jhq.detail).toMatch(/\bagent\b/i);
+  });
+
+  it('does not invent evidence for AI skills no public text mentions', () => {
+    ['LangGraph', 'LangChain', 'RAGAS', 'PyTorch'].forEach(s => expect(index[s].count).toBe(0));
+  });
 });
 
 describe('quote choice', () => {

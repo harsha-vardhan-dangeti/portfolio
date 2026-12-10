@@ -6,6 +6,23 @@ import { IconExternal, IconGithub } from './Icons';
 
 const DEFAULT_SKILL = 'Ruby on Rails';
 
+// Evidence tier -> filled marks on the chip's three-mark meter.
+const MARKS = { high: 3, mid: 2, low: 1, none: 0 };
+const KEY = [
+  { tier: 'high', label: 'Used widely' },
+  { tier: 'mid',  label: 'A few places' },
+  { tier: 'low',  label: 'Once' },
+  { tier: 'none', label: 'Not in public work yet' },
+];
+
+function Meter({ tier }) {
+  return (
+    <span className="sk-meter" data-filled={MARKS[tier]} aria-hidden="true">
+      <i /><i /><i />
+    </span>
+  );
+}
+
 const KIND_LABEL = {
   role: 'Work',
   live: 'Live app',
@@ -127,7 +144,14 @@ export default function Skills({ headingLevel = 2 } = {}) {
 
         <div className="sk-explorer">
           <div className="sk-groups">
-            <p className="sk-hint">Brighter skills show up in more of my work, and work counts double.</p>
+            <div className="sk-key">
+              <ul className="sk-key-list" role="list" aria-label="Evidence key">
+                {KEY.map(k => (
+                  <li key={k.tier} className="sk-key-item"><Meter tier={k.tier} />{k.label}</li>
+                ))}
+              </ul>
+              <p className="sk-key-note">Work roles count double.</p>
+            </div>
             {skills.map(group => {
               const id = `sk-cat-${group.category.replace(/\W+/g, '-').toLowerCase()}`;
               return (
@@ -143,6 +167,7 @@ export default function Skills({ headingLevel = 2 } = {}) {
                         onClick={() => setSelected(skill)}
                       >
                         {skill}
+                        <Meter tier={index[skill].tier} />
                       </button>
                     ))}
                   </div>

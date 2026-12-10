@@ -18,6 +18,8 @@ const SYNONYMS = {
   'LLM Observability': ['observability'],
   'REST APIs': ['REST API'],
   'Google Cloud': ['GCP'],
+  // Job Hunt HQ's scheduled Claude Code agent is the agentic workflow.
+  'Agentic workflows': ['agent', 'agents'],
 };
 
 export const normalize = s => {
