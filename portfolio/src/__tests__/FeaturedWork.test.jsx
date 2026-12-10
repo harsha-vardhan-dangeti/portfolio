@@ -79,7 +79,7 @@ describe('NowSnapshot', () => {
   it('shows the current role and its outcomes', () => {
     render(<MemoryRouter><NowSnapshot /></MemoryRouter>);
     const job = experience.find(j => j.current);
-    expect(screen.getByText(job.role, { exact: false })).toBeInTheDocument();
+    expect(screen.getByText(job.role)).toHaveClass('now-role');
     job.homeHighlights.forEach(n => {
       expect(screen.getByText((_, el) => el.tagName === 'LI' && el.textContent === job.bullets[n])).toBeInTheDocument();
     });

@@ -155,6 +155,24 @@ describe('Right now', () => {
     job.homeHighlights.forEach((n, i) => expect(items[i]).toHaveTextContent(job.bullets[n]));
   });
 
+  it('leads with total years at the company, not the current role\'s ~2 yrs', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-12-10'));
+    wrap(<NowSnapshot />);
+    vi.useRealTimers();
+    const tenure = document.querySelector('.now-tenure');
+    expect(tenure).toHaveTextContent('4.5');
+    expect(tenure).toHaveTextContent(/years at Qualcomm/i);
+    expect(tenure).toHaveTextContent(/since Jul 2022/i);
+    expect(screen.queryByText(/~2 yrs/)).toBeNull();
+  });
+
+  it('shows the current role as a promotion within Qualcomm', () => {
+    wrap(<NowSnapshot />);
+    expect(screen.getByText('Dec 2024 — Present')).toBeInTheDocument();
+    expect(screen.getByText(/promoted from Associate IT Software Developer/i)).toBeInTheDocument();
+  });
+
   it('makes the figures stand out', () => {
     wrap(<NowSnapshot />);
     const strong = screen.getAllByText((_, el) => el.tagName === 'STRONG').map(el => el.textContent);

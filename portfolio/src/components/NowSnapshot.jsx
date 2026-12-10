@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { experience } from '../data/portfolio';
 import { IconArrowRight } from './Icons';
 import { withFigures } from '../lib/figures';
+import { companyTenure } from '../lib/tenure';
 
 // One-glance answer to "what do you do today?" for the home page: three picked
 // results, with the full role on /experience.
@@ -10,6 +11,11 @@ export default function NowSnapshot() {
   if (!job) return null;
   const picks = job.homeHighlights?.map(n => job.bullets[n]).filter(Boolean) ?? job.bullets.slice(0, 3);
   const more = job.bullets.length - picks.length;
+  // Lead with the whole time at the company: the current role alone (~2 yrs)
+  // undersells it. An earlier role there makes the current one a promotion.
+  const tenure = companyTenure(experience, job.company);
+  const earlier = experience.find(j => j !== job && j.company === job.company);
+  const roleDates = job.dates.split('·')[0].trim();
 
   return (
     <section className="now" aria-label="Current role">
@@ -21,9 +27,15 @@ export default function NowSnapshot() {
         </div>
         <div className="now-grid">
           <div className="now-card r d1">
+            {tenure && (
+              <p className="now-tenure">
+                <strong>{tenure.years}</strong>
+                <span>years at {job.company}, since {tenure.since}</span>
+              </p>
+            )}
             <p className="now-role">{job.role}</p>
-            <p className="now-where">{job.company}</p>
-            <p className="now-dates">{job.dates}</p>
+            <p className="now-dates">{roleDates}</p>
+            {earlier && <p className="now-where">Promoted from {earlier.role}</p>}
             <Link to="/experience" className="now-link">
               Full experience and education <IconArrowRight />
             </Link>

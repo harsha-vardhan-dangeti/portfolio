@@ -9,11 +9,11 @@ const NAME = 'Harsha Vardhan Dangeti';
 export const pages = {
   '/': {
     title: `${NAME} — Backend & AI Engineer`,
-    description: 'Backend and AI engineer: 4 years of production Rails at Qualcomm, Sidekiq and RabbitMQ pipelines, a storage lifecycle that reclaimed 200 TB, and LLM workflows.',
+    description: 'Backend and AI engineer: 4.5 years of production Rails at Qualcomm, Sidekiq and RabbitMQ pipelines, a storage lifecycle that reclaimed 200 TB, LLM workflows.',
   },
   '/about': {
     title: `About · ${NAME}`,
-    description: 'How I build: contracts first, tests, observability and a way to recover. Four years of production backend work at Qualcomm, now applied to LLM workflows.',
+    description: 'How I build: contracts first, tests, observability and a way to recover. 4.5 years of production backend work at Qualcomm, now applied to LLM workflows.',
   },
   '/experience': {
     title: `Experience · ${NAME}`,
@@ -21,7 +21,7 @@ export const pages = {
   },
   '/projects': {
     title: `Projects · ${NAME}`,
-    description: 'Three live apps with architecture diagrams: an offline-first expense tracker, a triathlon club platform, and a job tracker that an AI agent writes to.',
+    description: 'Four projects with architecture diagrams: a RAG evaluation platform, a job tracker an AI agent writes to, an offline expense tracker and a triathlon club app.',
   },
   '/skills': {
     title: `Skills · ${NAME}`,
