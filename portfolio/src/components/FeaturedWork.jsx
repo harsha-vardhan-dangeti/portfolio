@@ -44,7 +44,7 @@ function Shot({ p }) {
       className="feat-shot"
       target="_blank"
       rel="noopener"
-      aria-label={p.demoLocked ? `Read the ${p.title} code` : `Open ${p.title} live site`}
+      aria-label={p.demoLocked ? `Read the ${p.title} code` : `Open ${p.title} ${(p.demoLabel ?? 'live site').toLowerCase()}`}
     >
       {frame}
     </a>
@@ -69,7 +69,7 @@ function Actions({ p }) {
   return (
     <div className="feat-actions">
       <a href={p.demo} className="btn btn-primary" target="_blank" rel="noopener">
-        <IconExternal /> Open live site
+        <IconExternal /> {p.demoLabel ? `Open the ${p.demoLabel.toLowerCase()}` : 'Open live site'}
       </a>
       {hasCode(p) && (
         <a href={p.github} className="btn btn-ghost" target="_blank" rel="noopener">

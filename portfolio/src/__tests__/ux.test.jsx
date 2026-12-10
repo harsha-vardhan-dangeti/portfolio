@@ -29,8 +29,8 @@ function rulesFor(selector) {
 }
 
 describe('the AI project leads', () => {
-  it('Job Hunt HQ is the first featured project', () => {
-    expect(featured[0].title).toBe('Job Hunt HQ');
+  it('RAG Benchmark is the first featured project, then Job Hunt HQ', () => {
+    expect(featured.slice(0, 2).map(p => p.title)).toEqual(['RAG Benchmark', 'Job Hunt HQ']);
   });
 
   it('every featured project has a screenshot and a unique slug', () => {
@@ -43,7 +43,43 @@ describe('the AI project leads', () => {
   });
 
   it('says the Job Hunt HQ screenshot shows sample data, not a real search', () => {
-    expect(featured[0].imageAlt).toMatch(/sample data/i);
+    expect(featured.find(p => p.title === 'Job Hunt HQ').imageAlt).toMatch(/sample data/i);
+  });
+});
+
+describe('RAG Benchmark', () => {
+  const rag = projects.find(p => p.slug === 'rag-benchmark');
+
+  it('links the public repo and labels its hosted site as a landing page, not a live app', () => {
+    expect(rag.github).toBe('https://github.com/harsha-vardhan-dangeti/rag-benchmark');
+    expect(rag.demo).toBe('https://rag-benchmark-chi.vercel.app');
+    expect(rag.demoLabel).toBe('Landing page');
+  });
+
+  it('quotes its benchmark numbers with the caveats the repo gives', () => {
+    const text = [rag.description, ...rag.highlights].join(' ');
+    expect(text).toMatch(/0\.818/);
+    expect(text).toMatch(/offline/i);
+    expect(text).toMatch(/not yet (been )?reviewed|unreviewed/i);
+  });
+
+  it('never claims a LangChain or LangGraph pipeline', () => {
+    const text = JSON.stringify(rag);
+    expect(text).not.toMatch(/LangChain|LangGraph/);
+  });
+
+  it('says "Landing page" on the case study and home card instead of "live site"', () => {
+    const { unmount } = wrap(<FeaturedWork />);
+    const article = screen.getByRole('heading', { name: rag.title }).closest('article');
+    const open = within(article).getByRole('link', { name: 'Open the landing page' });
+    expect(open).toHaveClass('btn-primary');
+    expect(open).toHaveAttribute('href', rag.demo);
+    expect(within(article).queryByText(/open live site/i)).toBeNull();
+    unmount();
+
+    wrap(<SelectedProjects />);
+    const card = within(screen.getByRole('list', { name: 'Selected projects' })).getAllByRole('listitem')[0];
+    expect(within(card).getByRole('link', { name: /RAG Benchmark live landing page/i })).toHaveTextContent('Landing page');
   });
 });
 
@@ -73,6 +109,13 @@ describe('projects page', () => {
       expect(within(article).getByRole('link', { name: /read the code/i })).toHaveClass('btn-primary');
       expect(within(article).getByRole('link', { name: /sign-in/i })).toHaveAttribute('href', p.demo);
     });
+  });
+});
+
+describe('home project grid', () => {
+  it('lays four projects out two by two, so none sits alone on a row', () => {
+    expect(featured).toHaveLength(4);
+    expect(rulesFor('.sel-grid')[0]).toMatch(/grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/);
   });
 });
 

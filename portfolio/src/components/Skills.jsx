@@ -66,7 +66,7 @@ function ProofItem({ item, skill }) {
         {item.kind === 'project' && <Link to={item.to}>See project</Link>}
         {item.demo && (
           <a href={item.demo} target="_blank" rel="noopener">
-            {item.demoLocked ? 'Live (sign-in required)' : 'Open live site'} <IconExternal />
+            {item.demoLabel ?? (item.demoLocked ? 'Live (sign-in required)' : 'Open live site')} <IconExternal />
           </a>
         )}
         {item.github && (

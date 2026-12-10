@@ -20,6 +20,9 @@ const SYNONYMS = {
   'Google Cloud': ['GCP'],
   // Job Hunt HQ's scheduled Claude Code agent is the agentic workflow.
   'Agentic workflows': ['agent', 'agents'],
+  // RAG Benchmark: "RAG setup", and pgvector as its vector store.
+  'RAG pipelines': ['RAG'],
+  'Vector databases': ['pgvector', 'vector search'],
 };
 
 export const normalize = s => {
@@ -100,7 +103,9 @@ export function evidenceFor(skill, { experience = [], projects = [], site = null
       detail: sentence ?? highlight ?? firstSentence(p.description),
       github,
     };
-    if (p.demo) live.push({ ...entry, kind: 'live', demo: p.demo, demoLocked: !!p.demoLocked });
+    // A hosted landing page (demoLabel) is not a live app: list it as a project.
+    if (p.demo && !p.demoLabel) live.push({ ...entry, kind: 'live', demo: p.demo, demoLocked: !!p.demoLocked });
+    else if (p.demo) other.push({ ...entry, kind: 'project', to: '/projects', demo: p.demo, demoLabel: p.demoLabel });
     else other.push({ ...entry, kind: 'project', to: '/projects' });
   });
 

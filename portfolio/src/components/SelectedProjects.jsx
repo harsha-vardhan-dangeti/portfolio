@@ -40,8 +40,8 @@ export default function SelectedProjects() {
               </Link>
               <div className="sel-links">
                 {!p.demoLocked && (
-                  <a href={p.demo} target="_blank" rel="noopener" aria-label={`${p.title} live site`}>
-                    <IconExternal /> Live
+                  <a href={p.demo} target="_blank" rel="noopener" aria-label={`${p.title} live ${(p.demoLabel ?? 'site').toLowerCase()}`}>
+                    <IconExternal /> {p.demoLabel ?? 'Live'}
                   </a>
                 )}
                 {p.github && p.github !== '#' && (

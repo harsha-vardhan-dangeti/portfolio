@@ -89,7 +89,20 @@ describe('real portfolio data', () => {
   });
 
   it('does not invent evidence for AI skills no public text mentions', () => {
-    ['LangGraph', 'LangChain', 'RAGAS', 'PyTorch'].forEach(s => expect(index[s].count).toBe(0));
+    ['LangGraph', 'LangChain', 'PyTorch'].forEach(s => expect(index[s].count).toBe(0));
+  });
+
+  it('backs RAG pipelines, vector databases and RAGAS with RAG Benchmark', () => {
+    ['RAG pipelines', 'Vector databases', 'RAGAS'].forEach(s => {
+      const rag = index[s].items.find(i => i.title === 'RAG Benchmark');
+      expect(rag, s).toBeDefined();
+      expect(rag.detail, s).toMatch(mentionRegex(s));
+    });
+  });
+
+  it('files a project whose hosted site is only a landing page under projects, not live apps', () => {
+    const rag = index['RAGAS'].items.find(i => i.title === 'RAG Benchmark');
+    expect(rag).toMatchObject({ kind: 'project', demoLabel: 'Landing page' });
   });
 });
 

@@ -121,6 +121,51 @@ export const experience = [
 
 export const projects = [
   {
+    title: "RAG Benchmark",
+    slug: "rag-benchmark",
+    kind: "RAG evaluation platform",
+    description: "Tells a team which RAG setup to ship. It builds an exam from their own documents, has a person review it, then puts four retrieval setups through it side by side and ranks them on quality, latency and cost per question. FastAPI with Redis job queues, Postgres 17 with pgvector, and a React app; it runs fully offline on local models, or on OpenAI with a key. The hosted site is the landing page; the app runs on your own machine.",
+    highlights: [
+      "Compares small and big chunks, hybrid keyword + vector search with reciprocal-rank fusion, and hybrid plus a cross-encoder reranker",
+      "Grades answers with LLM-judge metrics after the RAGAS definitions; offline, it scores retrieval by hit rate and MRR. On 189 Kubernetes docs pages, hybrid + rerank led at 0.818 against 0.766 for small chunks, in an offline run whose 81 questions have not yet been reviewed by a person",
+      "A GitHub Action fails a pull request when quality drops more than 0.05 below a baseline, and forced row-level security keeps each team's documents and vectors apart",
+    ],
+    github: "https://github.com/harsha-vardhan-dangeti/rag-benchmark",
+    demo: "https://rag-benchmark-chi.vercel.app",
+    demoLabel: "Landing page",
+    tags: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Redis", "React", "Docker"],
+    icon: "database",
+    featured: true,
+    architecture: {
+      lanes: [
+        { name: "Who calls it", nodes: [
+          { name: "Web app", detail: "React app to upload documents, review the exam and read the scoreboard" },
+          { name: "CI gate", detail: "A GitHub Action on each pull request, with a project-scoped API token" },
+        ] },
+        { name: "FastAPI · workers", nodes: [
+          { name: "API", detail: "Validates, writes rows and queues a job; routes never call a model" },
+          { name: "Redis queues", detail: "RQ queues for ingest and eval jobs" },
+          { name: "Ingest worker", detail: "Parse, chunk, embed, then build HNSW and full-text indexes" },
+          { name: "Eval worker", detail: "Retrieve, answer, grade and summarise, 10 questions per batch" },
+        ] },
+        { name: "Data · models", nodes: [
+          { name: "Postgres 17 + pgvector", detail: "Forced row-level security on org_id for every table" },
+          { name: "Local models", detail: "bge-small embeddings and a FlashRank reranker, no key needed" },
+          { name: "OpenAI (optional)", detail: "Embeddings, answers and the LLM judge when a key is set" },
+        ] },
+      ],
+      links: ["JSON; slow work answers 202", "Every query scoped to one team"],
+      flow: [
+        "Uploaded documents are stored, the API answers 202 with a job id, and the web app polls while the ingest worker chunks, embeds and indexes them.",
+        "An LLM drafts exam questions with evidence quotes; runs use only a frozen exam, and freezing needs every question approved or deleted.",
+        "The eval worker runs each setup over the exam in batches, checks the token budget between them, and writes a ranked scoreboard with cost per question.",
+        "On each pull request the GitHub Action answers a 20-question subset and fails if a metric is below its floor or more than 0.05 below the baseline.",
+      ],
+    },
+    image: "/projects/rag-benchmark.webp",
+    imageAlt: "RAG Benchmark landing page with the headline 'Stop guessing which RAG setup to ship.' beside a Kubernetes docs exam question",
+  },
+  {
     title: "Job Hunt HQ",
     slug: "job-hunt-hq",
     kind: "AI agent + job tracker",
